@@ -42,7 +42,7 @@ const DAY_SEQUENCE = ['day1', 'day2', 'day3', 'day4', 'day5'];
 const DAY_SEQUENCE_OMAN = ['oman1', 'oman2', 'oman3', 'oman4', 'oman5'];
 // Reset block (Nov 2026 →): A/B/C in order (2 = full week) + optional extras that never replace a lift.
 const DAY_SEQUENCE_RESET = ['reset_a', 'reset_b', 'reset_c'];
-const RESET_EXTRAS = ['reset_intervals', 'reset_swim', 'reset_z2', 'reset_hill', 'reset_home'];
+const RESET_EXTRAS = ['reset_intervals', 'reset_swim', 'reset_z2', 'reset_hill', 'reset_home', 'reset_bw'];
 const RESET_START_KEY = '2026-11-reset-v2';
 const RESET_START_DATE = '2026-11-07'; // Week 1 = Sat 7 Nov 2026
 
@@ -923,7 +923,7 @@ document.querySelectorAll('.prog-btn').forEach(btn => {
 });
 
 // ========== HEADER ==========
-const RESET_BADGE = { reset_a: 'A', reset_b: 'B', reset_c: 'C', reset_swim: 'Swim', reset_intervals: 'Int', reset_z2: 'Z2', reset_hill: 'Hill', reset_home: 'Hm' };
+const RESET_BADGE = { reset_a: 'A', reset_b: 'B', reset_c: 'C', reset_swim: 'Swim', reset_intervals: 'Int', reset_z2: 'Z2', reset_hill: 'Hill', reset_home: 'Hm', reset_bw: 'BW' };
 function renderHeader() {
   document.getElementById('currentWeek').textContent = weekNumber();
   const streakLabel = document.getElementById('streakLabel');
@@ -977,7 +977,7 @@ function resetExtrasFor(wk) {
     return true;
   });
 }
-const EXTRA_LABEL = { reset_swim: 'Swim', reset_z2: 'Easy cardio', reset_intervals: 'Intervals', reset_hill: 'Hill walk', reset_home: 'Home 20' };
+const EXTRA_LABEL = { reset_swim: 'Swim', reset_z2: 'Easy cardio', reset_intervals: 'Intervals', reset_hill: 'Hill walk', reset_home: 'Home 20', reset_bw: 'Home bodyweight' };
 function renderResetPicker(wrap, done, next) {
   const wk = weekNumber();
   const extras = resetExtrasFor(wk);

@@ -280,6 +280,26 @@ const DATA = {
       ]
     },
     {
+      id: "reset_bw",
+      name: "Home bodyweight · AMRAP",
+      tagline: "Optional · no gym · ~20–25 min",
+      blurb: "Your home session: push, pull, core, legs. AMRAP = as many clean reps as you can — stop 1–2 before your form breaks, not at total failure. Go round by round: one set of each, then repeat. 3 rounds.",
+      warmup: "2 min · arm circles, 10 slow squats, 5 slow push-ups",
+      blocks: [
+        {
+          title: "Main · 3 rounds",
+          exercises: [
+            { name: "Push-ups", sets: 3, reps: "max reps", rest: 20, note: "Body straight, chest to a fist off the floor. Stop 1–2 before form breaks. Pinch at the front of the shoulder → hands on a chair.", inputMode: "bodyweight_reps" },
+            { name: "Pull-ups", sets: 3, reps: "max reps", rest: 20, note: "Full hang to chin over the bar. Stop 1–2 short — your elbows already get the daily bar. Skip the daily-bar pull-ups on this day.", inputMode: "bodyweight_reps" },
+            { name: "Chin-ups", sets: 3, reps: "max reps", rest: 20, note: "Palms facing you. Inner-elbow ache → drop these today, keep the pull-ups.", inputMode: "bodyweight_reps" },
+            { name: "Leg raises", sets: 3, reps: "max reps", rest: 20, note: "Lying, low back pressed into the floor, slow on the way down. Back arches → bend the knees.", inputMode: "bodyweight_reps" },
+            { name: "Crunches", sets: 3, reps: "max reps", rest: 20, note: "Short range, chin off the chest. Back or sciatica grumbling → curl-ups instead (hands under the low back, hold 8 s).", inputMode: "bodyweight_reps" },
+            { name: "Squats / squat jumps", sets: 3, reps: "max reps", rest: 75, note: "Squat jumps only on days the shins are quiet — land soft through the whole foot. Shins sore → plain squats, 3 s down. Rest 75 s, then the next round.", inputMode: "bodyweight_reps" }
+          ]
+        }
+      ]
+    },
+    {
       id: "reset_home",
       name: "Home 20 · no equipment",
       tagline: "Optional · no gym today · 20 min",
