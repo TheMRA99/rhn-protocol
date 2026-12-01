@@ -1219,7 +1219,7 @@ function renderWorkout() {
           const setData = exLog[s] || {};
           if (setData.done) doneSets += 1;
           const innerHTML = fields.map((f, fi) => {
-            const sep = fi > 0 ? (f.key === 'reps' && fields[0].key === 'assist' ? '<span>kg ·</span>' : '<span>×</span>') : '';
+            const sep = fi > 0 ? (f.key === 'reps' && fields[0].key === 'assist' ? '<span>kg ·</span>' : ['weight_reps', 'bodyweight_reps'].includes(mode) ? '<span>×</span>' : '<span>·</span>') : '';
             let ph;
             if (f.key === 'kg') {
               if (suggKg != null) ph = String(suggKg);
@@ -1232,7 +1232,8 @@ function renderWorkout() {
             if (isBarbell && f.key === 'kg') {
               extra = `<span class="set-bar-total" data-bar-total>${barTotalText(valStr, barWeight)}</span>`;
             }
-            return `${sep}<input type="number" placeholder="${esc(ph)}" value="${esc(valStr)}" data-field="${f.key}" inputmode="${f.inputmode}" style="width:${f.width}px" />${extra}`;
+            const unit = ['weight_reps', 'bodyweight_reps'].includes(mode) ? '' : `<span class="set-unit">${esc(f.label)}</span>`;
+            return `${sep}<input type="number" placeholder="${esc(ph)}" value="${esc(valStr)}" data-field="${f.key}" inputmode="${f.inputmode}" style="width:${f.width}px" />${unit}${extra}`;
           }).join('');
           // One-tap repeat: only offered when every empty field has a numeric
           // placeholder (last session's number / suggestion) to copy.
@@ -1392,6 +1393,7 @@ function renderWorkout() {
           if (!state.sessions.some(s => s.date === dKey && s.workoutId === id)) {
             state.sessions.push({ date: dKey, workoutId: id, name: w.name, auto: 'set' });
             save();
+            showToast(`${w.name} logged ✓`);
             renderDayPicker();
             renderHeader();
           }

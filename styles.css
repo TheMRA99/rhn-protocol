@@ -2595,3 +2595,10 @@ body::after {
   outline: 2px solid var(--wine-bright); outline-offset: 2px;
 }
 .set-input:focus-within { box-shadow: 0 0 0 1px var(--wine); }
+
+/* Long right-hand specs wrap instead of crushing the description into one word a line */
+.info-row { flex-wrap: wrap; row-gap: 6px; }
+.info-body { flex: 1 1 62%; }
+.info-spec { flex: 0 1 auto; max-width: 100%; margin-left: auto; white-space: normal; }
+/* Unit stays visible after you type (min · laps · rounds) */
+.set-unit { font-size: 12px; color: var(--text-faint); margin: 0 6px 0 2px; }
