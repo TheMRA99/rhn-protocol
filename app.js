@@ -2009,13 +2009,17 @@ function variantWindow() {
 // Week 5 → the alternates; week 10 → each lift flips again (alternate ↔ original).
 function autoRotateVariants() {
   const win = variantWindow();
-  if (!win || state.autoVariants?.[win]) return;
+  if (!win) return;
+  const first = !state.autoVariants?.[win];
+  const lifts = mainLifts();
+  // Week 10 flips once. Week 5 also picks up alternates added during the window.
+  if (!first && (win === 'w10' || lifts.every(({ key }) => state.variants?.[key]))) return;
   const picks = {};
-  mainLifts().forEach(({ key }) => { if (win === 'w5' || !state.variants?.[key]) picks[key] = true; });
+  lifts.forEach(({ key }) => { if (win === 'w5' || !state.variants?.[key]) picks[key] = true; });
   state.variants = picks;
   state.autoVariants = { ...(state.autoVariants || {}), [win]: today() };
   save();
-  showToast(`Week ${win === 'w5' ? 5 : 10} — lift variations switched`);
+  showToast(first ? `Week ${win === 'w5' ? 5 : 10} — lift variations switched` : 'New lift variation added');
 }
 
 // ===== Week-10 check-in ("prompt me later") → RHN 2.0 brief =====

@@ -11,6 +11,10 @@ Every video listed here has been opened and watched; skip these next time.
 | 2026-12-06 | tiktok.com/@_reubencohen/video/7483590060776934686 | DB curl ladder (wide → hammer → reverse → standard) | B · alt for Cable Bar Curl |
 | 2026-12-06 | instagram.com/reel/DBfM5AZSpXo + tiktok 7481878311329647915 | Hanging knee raise | Home bodyweight · sub for Leg raises |
 
+| 2026-12-06 | tiktok.com/@coreyjay.eyndhoven/video/7705764782338559238 | Barbell complex (clean → front squat → push press) | B · alt for KB Swing (his OK) |
+| 2026-12-06 | tiktok.com/video/7417561976508927263 | Weighted decline sit-up | C · new optional "Waist" finisher block (his OK) |
+| 2026-12-06 | tiktok.com/video/7538507538996808982 | KB halo | Warm-up · swap for cable external rotation (his OK) |
+
 ## Shortlist for next time (fit, but over the 3-a-month cap)
 
 | source | exercise | could go |
@@ -23,14 +27,11 @@ Every video listed here has been opened and watched; skip these next time.
 
 | video id | exercise | reason |
 |---|---|---|
-| tiktok 7705764782338559238 | Barbell "bear" complex | ends overhead |
 | tiktok 7627175039422467350 | KB swing to high pull | overhead-style pull |
-| tiktok 7538507538996808982 | KB halo | load circles the head |
 | tiktok 7439407586740276510 | KB overhead windmill / lunge | overhead |
 | tiktok 7334088476163443974 | FST-7 standing laterals | already in the plan (chest-supported version shortlisted) |
 | tiktok 7363432353944980741 | Incline DB curl superset | stretches the front of the shoulder; spider curl covers it |
-| tiktok 7417561976508927263 | Plate-loaded decline sit-up | loaded spine bending; curl-ups cover it |
-| tiktok 7481878311329647915 | Ab list (decline sit-up, hanging leg raise) | hanging knee raise taken, sit-up rejected |
+| tiktok 7481878311329647915 | Ab list (decline sit-up, hanging leg raise) | both now in the plan |
 | tiktok 7402959778961476897 | Push-up finisher variations | push-ups already in Home |
 | tiktok 7443211266891533599 | Seated "suitcase" crunch | floor core, already covered |
 | tiktok 7441313027837709600 | Plate over-unders, side leg raises | floor core, already covered |

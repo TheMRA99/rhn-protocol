@@ -8,7 +8,7 @@ const DATA = {
   morningRitual: [
     { name: "Bike, easy", spec: "2 min", note: "Just get warm and breathing." },
     { name: "Ankle rocks + calf raise + tib raise", spec: "12 L · 8 R · 12/leg · 15", note: "Knee to wall, heel down — left is the stiff side, so it gets more. Then single-leg calf raises off a step, 3-sec lower, last 6 with the knee bent (that's the shin-protecting muscle). Then back to the wall, lift your toes 15× — shin-splint armour." },
-    { name: "Cable external rotation", spec: "1 × 15 / side", note: "Elbow pinned to your side, light. Shoulder armour before any pressing." },
+    { name: "Cable external rotation", spec: "1 × 15 / side", note: "Elbow pinned to your side, light. Shoulder armour before any pressing. Or swap in KB halos: light KB, 5 slow circles each way round the head, elbows soft." },
     { name: "Hip-flexor stretch + 90/90 switches", spec: "20 s / side · 6 switches", note: "Half-kneeling, squeeze the back glute, tuck the hips — the stretch is at the front of the back hip. Then sit with both knees bent at 90° and rock the knees side to side, slow. Undoes the desk." },
     { name: "Warm-up set", spec: "1 light set", note: "Of each first-block lift: light, 8 easy reps. Then start." }
   ],
@@ -161,7 +161,7 @@ const DATA = {
         {
           title: "Engine · hips + chest",
           exercises: [
-            { name: "KB Swing", sets: 3, reps: "12", rest: 20, note: "Hinge, not squat — snap the hips, arms just hold on. Hips + engine. Light for the first few sessions. Log the KB. Back grumbling or nerve pain → skip the swings today, keep the RDL light.", sub: "KB taken → DB swing, or a DB Romanian deadlift 3 × 10." },
+            { name: "KB Swing", sets: 3, reps: "12", rest: 20, note: "Hinge, not squat — snap the hips, arms just hold on. Hips + engine. Light for the first few sessions. Log the KB. Back grumbling or nerve pain → skip the swings today, keep the RDL light.", sub: "KB taken → DB swing, or a DB Romanian deadlift 3 × 10.", alt: { name: "Barbell Complex · clean → front squat → push press", reps: "5", note: "Light bar. 1 hang clean + 1 front squat + 1 push press = 1 rep, 5 in a row without putting the bar down. Smooth, not grindy. No bar free → same with 2 DBs. Shoulder pinch on the press → stop at the front squat. Log the bar total." } },
             { name: "DB Floor Press", sets: 2, reps: "10", rest: 60, note: "Chest thickness, shoulder-friendly — elbows stop at the floor.", sub: "Smith floor press, or push-ups on the Smith bar at hip height." }
           ]
         },
@@ -202,6 +202,12 @@ const DATA = {
           title: "Legs + engine",
           exercises: [
             { name: "Step-Up + Goblet Squat circuit", sets: 1, reps: "6 min", note: "One box, one DB: 8 step-ups/leg (step DOWN slowly — stairs and hikes) + 10 goblet squats, repeat until the timer ends. Steady, could still talk in short sentences. Log rounds.", inputMode: "amrap", timed: 360, sub: "No box → walking lunges 10/leg + 10 goblet squats." }
+          ]
+        },
+        {
+          title: "Waist · optional finisher",
+          exercises: [
+            { name: "Weighted Decline Sit-Up", sets: 2, reps: "10–12", rest: 45, note: "Optional — skip it if you're short on time. Plate on the chest, decline bench, up smooth and 2 s down. Start with a small plate. Log the plate.", sub: "Bench taken → cable crunch, kneeling, 12–15." }
           ]
         }
       ]
