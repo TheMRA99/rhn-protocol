@@ -1,44 +1,74 @@
 # Video review log
 
-Monthly review of saved gym videos (TikTok + Instagram saves).
-Columns: date | url | exercise | verdict | reason
+Monthly review of saved gym videos (TikTok "Gym" collection + Instagram saved "gym" folder).
+Every video listed here has been opened and watched; skip these next time.
 
-| date | url | exercise | verdict | reason |
-|---|---|---|---|---|
-| 2026-12-06 | https://www.tiktok.com/video/7702160160701173024 | Hip mobility flow | not a lift | mobility |
-| 2026-12-06 | https://www.tiktok.com/video/7612557536099994919 | Hip mobility routine | not a lift | mobility |
-| 2026-12-06 | https://www.tiktok.com/video/7607203525042490646 | Hip mobility + strength | not a lift | mobility |
-| 2026-12-06 | https://www.tiktok.com/video/7612794000600222990 | Desk mobility routine | not a lift | mobility |
-| 2026-12-06 | https://www.tiktok.com/video/7627175039422467350 | Single-arm KB swing to high pull | rejected | overhead-style pull, shoulder rule |
-| 2026-12-06 | https://www.tiktok.com/video/7615417116522499342 | Core workout | not a lift | core |
-| 2026-12-06 | https://www.tiktok.com/video/7480751678942301486 | Side planks | not a lift | core |
-| 2026-12-06 | https://www.tiktok.com/video/7485085205082950954 | Lower-ab core | not a lift | core |
-| 2026-12-06 | https://www.tiktok.com/video/7464247150885604650 | Waist / deep core | not a lift | core |
-| 2026-12-06 | https://www.tiktok.com/video/7423416272668445985 | 30-min core | not a lift | core |
-| 2026-12-06 | https://www.tiktok.com/video/7507197689004559638 | Morning routine | not a lift | not an exercise |
-| 2026-12-06 | https://www.tiktok.com/video/7511783529307491615 | Paid workout ad | not a lift | not an exercise |
-| 2026-12-06 | https://www.tiktok.com/video/7507927095679421718 | Circulation tips | not a lift | not an exercise |
-| 2026-12-06 | https://www.tiktok.com/video/7498728538703531294 | Pelvic-floor exercise | not a lift | not a lift |
-| 2026-12-06 | https://www.tiktok.com/video/7538507538996808982 | Kettlebell "you need" | unreviewed | caption names no exercise; video not opened |
-| 2026-12-06 | https://www.tiktok.com/video/7483590060776934686 | Biceps workout | unreviewed | caption names no exercise; video page failed to load |
-| 2026-12-06 | https://www.tiktok.com/video/7481720259171421462 | Upper-back / posture | unreviewed | caption names no exercise; video page failed to load |
-| 2026-12-06 | https://www.tiktok.com/video/7441313027837709600 | Ab set | unreviewed | caption names no exercise |
-| 2026-12-06 | https://www.instagram.com/reel/DeXfCObS11-/ | Mobility guide | not a lift | mobility |
-| 2026-12-06 | https://www.instagram.com/reel/Dd5m5-bzGUw/ | Core challenge | unreviewed | no named lift in caption |
-| 2026-12-06 | https://www.instagram.com/reel/Da6wUvluFgb/ | Recipe | not a lift | not an exercise |
-| 2026-12-06 | https://www.instagram.com/reel/DVbuj8REgmR/ | Running | rejected | running rule |
-| 2026-12-06 | https://www.instagram.com/reel/DbiJwuKMkQf/ | Bodyweight AMRAP test | rejected | not a lift |
-| 2026-12-06 | https://www.instagram.com/reel/DYkSNbZpHKK/ | Transition training | unreviewed | no named lift in caption |
-| 2026-12-06 | https://www.instagram.com/reel/DU3AeppEaUp/ | Abs routine | not a lift | core |
-| 2026-12-06 | https://www.instagram.com/reel/DT8__fGiP2f/ | Belly / back / posture routine | unreviewed | no named lift in caption |
-| 2026-12-06 | https://www.instagram.com/reel/DUod5hfEaP4/ | Hip mobility follow-along | not a lift | mobility |
-| 2026-12-06 | https://www.instagram.com/reel/DQ3t1imkeA8/ | Exercise (unnamed) | unreviewed | no named lift in caption |
-| 2026-12-06 | https://www.instagram.com/reel/DTCCSfCD_q5/ | "6 ultimate exercises" | unreviewed | no named lift in caption |
-| 2026-12-06 | https://www.instagram.com/reel/DGMDefky8VE/ | Supplement drink | not a lift | not an exercise |
-| 2026-12-06 | https://www.instagram.com/reel/DBfM5AZSpXo/ | Ab workout | not a lift | core |
-| 2026-12-06 | https://www.instagram.com/reel/DC6JsPkYtaJ5/ | Yoga low lunge | not a lift | mobility |
-| 2026-12-06 | https://www.instagram.com/reel/DC6G7i_3tI9L/ | Pistol squat challenge | rejected | single-leg depth rule |
-| 2026-12-06 | https://www.instagram.com/reel/DC791MScNEbi/ | Core hold | not a lift | core |
-| 2026-12-06 | https://www.instagram.com/reel/DC54cofHs7Bh/ | Glute superset | unreviewed | no named lift in caption |
+## Added
 
-Not yet reviewed (no caption read this run, carry to next month): remaining TikTok collection videos and Instagram posts not listed above.
+| date | source | exercise | where |
+|---|---|---|---|
+| 2026-12-06 | instagram.com/reel/DYkSNbZpHKK | Half-kneeling hand-over-hand cable pull | A · alt for Cable Pallof Press |
+| 2026-12-06 | tiktok.com/@_reubencohen/video/7483590060776934686 | DB curl ladder (wide → hammer → reverse → standard) | B · alt for Cable Bar Curl |
+| 2026-12-06 | instagram.com/reel/DBfM5AZSpXo + tiktok 7481878311329647915 | Hanging knee raise | Home bodyweight · sub for Leg raises |
+
+## Shortlist for next time (fit, but over the 3-a-month cap)
+
+| source | exercise | could go |
+|---|---|---|
+| tiktok.com/@muscleminds8/video/7334088476163443974 | Chest-supported lateral raise (incline bench, FST-7 video) | alt for a lateral raise |
+| tiktok.com/video/7344978438962318598 | Cable fly, centred / high-to-low | alt for Kneeling Cable Press or DB Floor Press |
+| tiktok.com/video/7481720259171421462 | Prone upper-back lift, hands behind head | home or warm-up upper-back move |
+
+## Rejected or not a lift
+
+| video id | exercise | reason |
+|---|---|---|
+| tiktok 7705764782338559238 | Barbell "bear" complex | ends overhead |
+| tiktok 7627175039422467350 | KB swing to high pull | overhead-style pull |
+| tiktok 7538507538996808982 | KB halo | load circles the head |
+| tiktok 7439407586740276510 | KB overhead windmill / lunge | overhead |
+| tiktok 7334088476163443974 | FST-7 standing laterals | already in the plan (chest-supported version shortlisted) |
+| tiktok 7363432353944980741 | Incline DB curl superset | stretches the front of the shoulder; spider curl covers it |
+| tiktok 7417561976508927263 | Plate-loaded decline sit-up | loaded spine bending; curl-ups cover it |
+| tiktok 7481878311329647915 | Ab list (decline sit-up, hanging leg raise) | hanging knee raise taken, sit-up rejected |
+| tiktok 7402959778961476897 | Push-up finisher variations | push-ups already in Home |
+| tiktok 7443211266891533599 | Seated "suitcase" crunch | floor core, already covered |
+| tiktok 7441313027837709600 | Plate over-unders, side leg raises | floor core, already covered |
+| tiktok 7309210819294661921 | Floor ab circuit | floor core, already covered |
+| tiktok 7423416272668445985 | 30-min floor core | floor core, already covered |
+| tiktok 7615417116522499342 | Crunches to failure | floor core, already covered |
+| tiktok 7480751678942301486 | Plank → hip-to-hand | floor core, already covered |
+| tiktok 7485085205082950954 | Seated knee tucks | floor core, already covered |
+| tiktok 7492493241279941934 | Plank hold variation | floor core, already covered |
+| tiktok 7482086154762849582 | Seated hollow hold | floor core, already covered |
+| tiktok 7464247150885604650 | Reverse crunch hip lift | floor core, already covered |
+| tiktok 7436907703202549022 | Seated straight-leg raises | floor core, already covered |
+| tiktok 7452045426720689454 | Kneeling stomach vacuum | breathing, not a lift |
+| tiktok 7462007543825665286 | Plank leg lifts | floor core, already covered |
+| tiktok 7702160160701173024 | Hip mobility | mobility |
+| tiktok 7712557536099994919 | Hip mobility | mobility |
+| tiktok 7607203525042490646 | Hip mobility + strength | mobility |
+| tiktok 7612794000600222990 | Desk mobility | mobility |
+| tiktok 7448375604870761750 | Mobility for sitters | mobility |
+| tiktok 7499216105790033194 | Rib-cage talk | education, no exercise |
+| tiktok 7507197689004559638 | Morning routine | not an exercise |
+| tiktok 7507927095679421718 | Circulation tips | not an exercise |
+| tiktok 7511783529307491615 | Workout ad | not an exercise |
+| tiktok 7498728538703531294 | Kegel | not a lift |
+| tiktok 7351020214387051782 | Kegel | not a lift |
+| instagram DTCCSfCD_q5 | "6 ultimate exercises" floor flow | floor core / mobility |
+| instagram Dd5m5-bzGUw | Seated pike leg lifts | floor core, already covered |
+| instagram DU3AeppEaUp | Plank climbers, side plank hip dip | floor core, already covered |
+| instagram C791MScNEbi | Sit-ups, figure eights | floor core, already covered |
+| instagram DBfM5AZSpXo | Ab rowers, leg raises | already in Home |
+| instagram DbiJwuKMkQf | 5 pull-ups / 10 push-ups / 15 squats AMRAP | already how Home works |
+| instagram C54cofHs7Bh | Smith squat + RDL + sumo superset | squat and RDL already in the plan |
+| instagram C6G7i_3tI9L | Overhead barbell pistol | overhead + pistol depth |
+| instagram DVbuj8REgmR | Running | no running |
+| instagram DT8__fGiP2f | Stretch routine | mobility |
+| instagram DQ3t1imkeA8 | Frog / hip mobility | mobility |
+| instagram DeXfCObS11- | Mobility guide | mobility |
+| instagram DUod5hfEaP4 | Hip mobility follow-along | mobility |
+| instagram C6JsPkYtaJ5 | Yoga low lunge | mobility |
+| instagram Da6wUvluFgb | Recipe | not an exercise |
+| instagram DGMDefky8VE | Drink recipe | not an exercise |

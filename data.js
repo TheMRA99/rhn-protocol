@@ -137,7 +137,7 @@ const DATA = {
           exercises: [
             { name: "Spider Curl", sets: 2, reps: "10–12", rest: 15, byWeek: { 5: { sets: 3 } }, note: "Chest on a 45° incline bench, arms hanging straight down, curl and squeeze. Shoulder-safe — no stretch at the front of the shoulder. Log each hand's DB.", sub: "Bench taken → cable curl, elbows pinned." },
             { name: "Rope Pushdown", sets: 2, reps: "12–15", rest: 15, byWeek: { 5: { sets: 3 } }, note: "Elbows pinned to your sides, split the rope at the bottom. Triceps are 2/3 of the arm.", cable: true, sub: "Straight-bar pushdown." },
-            { name: "Cable Pallof Press", sets: 2, reps: "10 / side", rest: 45, note: "Stand side-on to the cable, press out and hold 2 s — resist the twist. Tight waist, flat belly.", cable: true, sub: "Band Pallof press, or a 20-s side plank per side." }
+            { name: "Cable Pallof Press", sets: 2, reps: "10 / side", rest: 45, note: "Stand side-on to the cable, press out and hold 2 s — resist the twist. Tight waist, flat belly.", cable: true, sub: "Band Pallof press, or a 20-s side plank per side.", alt: { name: "Half-Kneeling Hand-Over-Hand Cable Pull", reps: "6 pulls / side", note: "Half-kneeling side-on to a low cable, rope on. Pull the rope in hand over hand, slow, hips and ribs facing forward the whole time — the cable tries to twist you, you don't let it. Log the stack." } }
           ]
         }
       ]
@@ -168,7 +168,7 @@ const DATA = {
         {
           title: "Sleeves + grip",
           exercises: [
-            { name: "Cable Bar Curl", sets: 3, reps: "10–12", rest: 15, note: "One stack for this, the other for the pushdown. Elbows pinned, full squeeze.", cable: true, sub: "DB hammer curl." },
+            { name: "Cable Bar Curl", sets: 3, reps: "10–12", rest: 15, note: "One stack for this, the other for the pushdown. Elbows pinned, full squeeze.", cable: true, sub: "DB hammer curl.", alt: { name: "DB Curl Ladder · 4 grips", reps: "5 each grip", cable: false, note: "Same pair of DBs, no rest between grips: 5 wide curls → 5 hammer → 5 reverse (palms down) → 5 standard = 1 set. The reverse curls decide the weight. Elbows still, stop 1–2 short of failing. Log each hand's DB." } },
             { name: "Straight-Bar Pushdown", sets: 3, reps: "10–12", rest: 45, note: "Elbows pinned to your sides, lock out hard.", cable: true, sub: "Assisted dips, shallow — stop when your upper arms are level with the floor. 6–8 reps · 2 sets is the dose (fill 2 rows, leave the 3rd). Pinch at the front → back to pushdowns." },
             { name: "Farmer Carry", sets: 1, reps: "40 m", rest: 60, note: "Optional — skip it if you're short on time. Heavy. Tall posture, slow steps. Forearms under a rolled sleeve + a braced core.", inputMode: "carry", sub: "KBs, or one DB at a time (suitcase carry).", alt: { name: "Heavy Suitcase Carry", reps: "30 m / side", note: "One heavy DB, don't lean. Obliques + grip. Log the DB and metres per side." } }
           ]
@@ -292,7 +292,7 @@ const DATA = {
             { name: "Push-ups", sets: 3, reps: "max reps", rest: 20, note: "Body straight, chest to a fist off the floor. Stop 1–2 before form breaks. Pinch at the front of the shoulder → hands on a chair.", inputMode: "bodyweight_reps" },
             { name: "Pull-ups", sets: 3, reps: "max reps", rest: 20, note: "Full hang to chin over the bar. Stop 1–2 short — your elbows already get the daily bar. Skip the daily-bar pull-ups on this day.", inputMode: "bodyweight_reps" },
             { name: "Chin-ups", sets: 3, reps: "max reps", rest: 20, note: "Palms facing you. Inner-elbow ache → drop these today, keep the pull-ups.", inputMode: "bodyweight_reps" },
-            { name: "Leg raises", sets: 3, reps: "max reps", rest: 20, note: "Lying, low back pressed into the floor, slow on the way down. Back arches → bend the knees.", inputMode: "bodyweight_reps" },
+            { name: "Leg raises", sets: 3, reps: "max reps", rest: 20, note: "Lying, low back pressed into the floor, slow on the way down. Back arches → bend the knees.", inputMode: "bodyweight_reps", sub: "On the pull-up bar → hanging knee raises: knees to chest, no swinging, 2 s down." },
             { name: "Crunches", sets: 3, reps: "max reps", rest: 20, note: "Short range, chin off the chest. Back or sciatica grumbling → curl-ups instead (hands under the low back, hold 8 s).", inputMode: "bodyweight_reps" },
             { name: "Squats / squat jumps", sets: 3, reps: "max reps", rest: 75, note: "Squat jumps only on days the shins are quiet — land soft through the whole foot. Shins sore → plain squats, 3 s down. Rest 75 s, then the next round.", inputMode: "bodyweight_reps" }
           ]

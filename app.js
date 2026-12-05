@@ -1645,6 +1645,7 @@ function findLastSessionSets(workoutId, exKey) {
 }
 
 function renderToday() {
+  autoRotateVariants();
   renderDayPicker();
   renderInfoList('ritualList', DATA.morningRitual);
   renderInfoList('resetList', DATA.mobilityReset);
@@ -1695,7 +1696,6 @@ function applyResetLayout() {
   renderTodayNudge();
   renderDailyBar();
   renderClearHead();
-  renderVariantCard();
   renderCheckinPrompt('today');
   // Prayer card after the workout; program switcher lives on the Protocol tab.
   const prayer = document.getElementById('prayerCard');
@@ -2005,52 +2005,17 @@ function variantWindow() {
   if (wk >= 10 && wk <= 11) return 'w10';
   return null;
 }
-function renderVariantCard() {
-  let card = document.getElementById('variantCard');
-  if (!card) {
-    card = document.createElement('section');
-    card.id = 'variantCard';
-    card.className = 'card variant-card';
-    document.getElementById('workoutCard')?.before(card);
-  }
+// Weeks 5 and 10: every main lift with an alternate swaps by itself, no asking.
+// Week 5 → the alternates; week 10 → each lift flips again (alternate ↔ original).
+function autoRotateVariants() {
   const win = variantWindow();
-  // Week 10: the check-in comes first; lift picks show once it's done.
-  const show = win && !(state.variantWindows && state.variantWindows[win]) && !hasLoggedToday() && !(win === 'w10' && dueCheckin() === 'w10');
-  card.hidden = !show;
-  if (!show) { card.innerHTML = ''; return; }
-  card.innerHTML = `
-    <header class="card-header"><h2>Want a change?</h2><span class="card-meta">${win === 'w5' ? 'Week 5' : 'Week 10'} · 30 sec · optional</span></header>
-    <p class="coach-note">One alternate per main lift — same muscles, new feel. Keep is the default. Your pick is locked until ${win === 'w5' ? 'week 10' : 'RHN 2.0'}.</p>
-    <button type="button" class="btn-primary" id="variantOpenBtn">Pick lifts</button>
-    <button type="button" class="btn-ghost" id="variantKeepBtn">Keep everything as is</button>`;
-  card.querySelector('#variantOpenBtn').addEventListener('click', openVariantSheet);
-  card.querySelector('#variantKeepBtn').addEventListener('click', () => lockVariants(win, null));
-}
-function lockVariants(win, picks) {
-  state.variantWindows = { ...(state.variantWindows || {}), [win]: today() };
-  if (picks) state.variants = picks;
+  if (!win || state.autoVariants?.[win]) return;
+  const picks = {};
+  mainLifts().forEach(({ key }) => { if (win === 'w5' || !state.variants?.[key]) picks[key] = true; });
+  state.variants = picks;
+  state.autoVariants = { ...(state.autoVariants || {}), [win]: today() };
   save();
-  closeSheet();
-  renderToday();
-  showToast(picks && Object.keys(picks).length ? 'Locked in — new lifts start today' : 'Keeping everything — locked in');
-}
-function openVariantSheet() {
-  const win = variantWindow() || 'w5';
-  const picks = { ...(state.variants || {}) };
-  const sheet = openSheet();
-  const rows = mainLifts().map(({ key, wid, ex }) => `
-    <div class="ci-lift">
-      <div class="ci-lift-name"><span class="ci-badge">${RESET_BADGE[wid]}</span>${esc(ex.name)} <span class="ci-arrow">→</span> ${esc(ex.alt.name)}</div>
-      <div class="ci-chips" data-k="${esc(key)}">${chipsHTML(['Keep', 'Try alternate'], picks[key] ? 'Try alternate' : 'Keep')}</div>
-    </div>`).join('');
-  sheet.innerHTML = `
-    <div class="ci-head"><span class="ci-step">Lift picks</span><button type="button" class="ci-x" data-close>✕</button></div>
-    <h2 class="ci-title">Keep or try?</h2>
-    <p class="ci-sub">Alternates keep their own history, so nothing you've logged is lost. You can flip back at the next pick window.</p>
-    ${rows}
-    <button type="button" class="btn-primary" id="variantSave">Lock it in</button>`;
-  wireChips(sheet, (k, v) => { if (v === 'Try alternate') picks[k] = true; else delete picks[k]; });
-  sheet.querySelector('#variantSave').addEventListener('click', () => lockVariants(win, picks));
+  showToast(`Week ${win === 'w5' ? 5 : 10} — lift variations switched`);
 }
 
 // ===== Week-10 check-in ("prompt me later") → RHN 2.0 brief =====
@@ -2396,7 +2361,6 @@ function finishCheckin(id) {
   sheet.querySelector('#ciBackupBtn').addEventListener('click', exportBackup);
   renderCheckinPrompt('today');
   renderCheckinPrompt('progress');
-  renderVariantCard();
 }
 function buildCheckinBrief() {
   const L = [];
