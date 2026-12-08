@@ -42,7 +42,7 @@ const DAY_SEQUENCE = ['day1', 'day2', 'day3', 'day4', 'day5'];
 const DAY_SEQUENCE_OMAN = ['oman1', 'oman2', 'oman3', 'oman4', 'oman5'];
 // Reset block (Nov 2026 →): A/B/C in order (2 = full week) + optional extras that never replace a lift.
 const DAY_SEQUENCE_RESET = ['reset_a', 'reset_b', 'reset_c'];
-const RESET_EXTRAS = ['reset_intervals', 'reset_swim', 'reset_z2', 'reset_hill', 'reset_home', 'reset_bw'];
+const RESET_EXTRAS = ['reset_runwalk', 'reset_intervals', 'reset_swim', 'reset_z2', 'reset_hill', 'reset_home', 'reset_bw'];
 const RESET_START_KEY = '2026-11-reset-v2';
 const RESET_START_DATE = '2026-11-07'; // Week 1 = Sat 7 Nov 2026
 
@@ -923,7 +923,7 @@ document.querySelectorAll('.prog-btn').forEach(btn => {
 });
 
 // ========== HEADER ==========
-const RESET_BADGE = { reset_a: 'A', reset_b: 'B', reset_c: 'C', reset_swim: 'Swim', reset_intervals: 'Int', reset_z2: 'Z2', reset_hill: 'Hill', reset_home: 'Hm', reset_bw: 'BW' };
+const RESET_BADGE = { reset_a: 'A', reset_b: 'B', reset_c: 'C', reset_runwalk: 'Run', reset_swim: 'Swim', reset_intervals: 'Int', reset_z2: 'Z2', reset_hill: 'Hill', reset_home: 'Hm', reset_bw: 'BW' };
 function renderHeader() {
   document.getElementById('currentWeek').textContent = weekNumber();
   const streakLabel = document.getElementById('streakLabel');
@@ -977,7 +977,7 @@ function resetExtrasFor(wk) {
     return true;
   });
 }
-const EXTRA_LABEL = { reset_swim: 'Swim', reset_z2: 'Easy cardio', reset_intervals: 'Intervals', reset_hill: 'Hill walk', reset_home: 'Home 20', reset_bw: 'Home bodyweight' };
+const EXTRA_LABEL = { reset_runwalk: 'Run-walk', reset_swim: 'Swim', reset_z2: 'Easy cardio', reset_intervals: 'Intervals', reset_hill: 'Hill walk', reset_home: 'Home 20', reset_bw: 'Home bodyweight' };
 function renderResetPicker(wrap, done, next) {
   const wk = weekNumber();
   const extras = resetExtrasFor(wk);
@@ -2373,7 +2373,7 @@ function buildCheckinBrief() {
   L.push('RHN 2.0 BRIEF — from the Reset check-ins');
   L.push(`generated ${today()} · week ${weekNumber()}/${DATA.totalWeeks} · RHN 2.0 starts Sat 20 Mar 2027 (week 20)`);
   L.push('Body: South Asian (Indian), 163 cm, start 83 kg / waist 94 / hips 105 — prioritise muscle (2–3 lifts/wk), waist < 90 then ≤ 82, carb order + meal walks, protein 140 g.');
-  L.push('Constraints: no sled / trap bar / leg curl / leg press / calf machine · DBs over Smith for chest · protect shoulders (no overhead pressing; dips only assisted + shallow, low volume) · stiff LEFT ankle · sciatica when running long (no running) · shin splints · tight RIGHT rhomboid · family history of diabetes + high BP · no tuna · offline app · no doctor push · physique (V-taper) + functional (via ferrata, swims, hikes).');
+  L.push('Constraints: no sled / trap bar / leg curl / leg press / calf machine · DBs over Smith for chest · protect shoulders (no overhead pressing; dips only assisted + shallow, low volume) · stiff LEFT ankle · sciatica when running long (run-walk only, built over 6 weeks) · shin splints · tight RIGHT rhomboid · family history of diabetes + high BP · no tuna · offline app · no doctor push · physique (V-taper) + functional (via ferrata, swims, hikes).');
   const mks = (state.markers || []).slice().sort((a, b) => a.date.localeCompare(b.date));
   const fmtMk = m => `${m.date}: TG ${m.tg ?? '—'} · HDL ${m.hdl ?? '—'} · BP ${m.sys ?? '—'}/${m.dia ?? '—'} · HbA1c ${m.a1c ?? '—'}`;
   if (mks.length) L.push(`Health markers — start ${fmtMk(mks[0])}` + (mks.length > 1 ? ` | latest ${fmtMk(mks.at(-1))}` : ''));

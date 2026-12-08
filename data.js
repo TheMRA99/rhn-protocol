@@ -55,14 +55,15 @@ const DATA = {
 
   daily: [
     { core: true, name: "After every meal", spec: "20 squats + 20 calf raises · then move 10 (lunch) / 20 (dinner)", note: "You already do the squats and calf raises — keep them: leg muscles, calves especially, pull sugar out of the blood within minutes of eating. Then the walk — the single best habit for South Asian bodies — muscles soak up the rice/roti sugar instead of it turning into belly fat, and the 20-min brisk dinner move (a bit puffed, can still talk) trims tomorrow's triglycerides tonight and lifts HDL over months. Start within 30 min of eating. Home and too hot? Indoors counts if it's brisk — a bit puffed: march with high knees and arm swing under the fan/aircon, or step-ups on the bottom stair, through a TV episode or a call. Slow pacing helps blood sugar but doesn't move HDL. Or repeat the squats + calf raises 2–3 times, 10 min apart. Out: walk the mall or office. Even 5 min counts on a bad day." },
+    { core: true, name: "Cardio", spec: "every day · 25–40 min", note: "Run-walk 3 days a week, never two in a row (the Run-walk card has the ladder). The other days: fast incline walk, bike or Stairmaster (Easy cardio card). Lift days: the lift counts, cardio is a bonus." },
     { name: "Eat in order", spec: "Veg → protein → carbs", note: "Same meal, smaller blood-sugar spike. Start with the poriyal / kootu / keerai / salad, then the chicken, fish or dal, rice or idli last." },
-    { name: "Calories", spec: "1,900–2,000", note: "Your first 2 weeks on plan: log everything once to calibrate (half-rice briyani ≈ 750 kcal, chapati set ≈ 600 + ghee). Then order the defaults. First 3 weeks: judge by the waist, not the scale (water + creatine move it). Then one rule: 7-day average flat for 14 days → fix the carb portion first, then −150 kcal, only if the fog check is clear." },
+    { name: "Calories", spec: "1,600–1,700", note: "Firm cut: ~500 a day under what you were eating, protein stays at 140 g — that is what keeps the biceps. Your first 2 weeks on plan: log everything once to calibrate (half-rice briyani ≈ 750 kcal, chapati set ≈ 600 + ghee). Then order the defaults. First 3 weeks: judge by the waist, not the scale (water + creatine move it). Then one rule: 7-day average flat for 14 days → fix the carb portion first, then −150 kcal, only if the fog check is clear." },
     { core: true, name: "Protein", spec: "140 g · base + extras", note: "Base every day (~70 g): 1 whey scoop + 3 eggs + 1 chicken pouch. Then lunch and dinner each with 'extra chicken/fish' (~35 g each). Hawker plate without extra = only 20–25 g. Missed an extra → a 2nd scoop. Dal is fibre, not protein (~9 g a bowl)." },
-    { core: true, name: "Plate rule", spec: "½ veg · ¼ protein · ¼ carbs", note: "1 carb = 1 fist of rice = 2–3 idli = 1 plain dosa = 1 appam = 2 chapati — never two. A rice meal is ONE fist across all the rounds: sambar → rasam → curd rice. Curd rice IS the rice. Seconds = more poriyal, kootu or sambar, not rice. Dinner: half — unless you lifted after work, then dinner gets the full fist and lunch the half. Gravy on the side." },
+    { core: true, name: "Plate rule", spec: "½ veg · ¼ protein · ¼ carbs", note: "1 carb = 1 fist of rice = 2–3 idli = 1 plain dosa = 1 appam = 2 chapati — never two. A rice meal is ONE fist across all the rounds: sambar → rasam → curd rice. Curd rice IS the rice. Seconds = more poriyal, kootu or sambar, not rice. Dinner: half a fist, every day, lifted or not. Gravy on the side." },
     { name: "Oil + ghee", spec: "1 tbsp a meal", note: "Indian cooking hides 300–500 kcal in oil. At home, measure it — canola, olive or rice-bran oil; ghee for flavour only. Eating out: dry dishes (tandoori, tikka, grilled) over curries (butter chicken, korma)." },
     { name: "Salt", spec: "Gravy on the side", note: "Your salt is on your own plate: pickle (oorugai), appalam/papadam, karuvadu, rasam and sambar by the bowl, biryani, salted batter. Pickle: a fingertip or none. One appalam, roasted not fried. Rasam: one cup, not a second round over rice. Don't salt curd rice, moru or fruit. At home: half-salt (low-sodium salt) in batter, rasam and sambar — skip it if you're ever on BP tablets. Hawker: mee rebus / laksa / soup broth is most of a day's salt. Aim under 2,000 mg sodium. Potassium helps undo it: veg, dal, a banana. Sweaty training day: salt your food normally — cut the sauces, not all salt." },
     { name: "Fibre", spec: "dal or veg at both meals", note: "Plus 2 whole fruit a day — guava, apple, orange are the everyday picks; mango, jackfruit, chikoo or a big banana = both for the day. No counting. Keeps you full and flattens the sugar spike." },
-    { name: "Late dinner", spec: "After 8:30pm?", note: "Protein snack at 4–5pm. Dinner = protein + veg, half a fist of carbs — none after 9:30 unless you lifted, then still just half. Kitchen closes after." },
+    { name: "Late dinner", spec: "After 8:30pm?", note: "The one allowed snack: a protein snack at 4–5pm (whey, eggs, chicken pouch — not murukku). Dinner = protein + veg, half a fist of carbs — none after 9:30 unless you lifted, then still just half. Kitchen closes after." },
     { name: "Drinks", spec: "Kosong by default", note: "Teh / chai kosong; siew dai once a day max. Sugary drinks (juice, sugarcane, sweetened soya/barley, cans, Milo, bubble tea, Rose syrup): once a week — liquid sugar is the fastest route to high triglycerides. Coke Zero / diet drinks don't count; still mostly water. Filter coffee / kopi: kosong or siew dai, same rule — condensed milk is sugar. Jaggery, honey and palm sugar are sugar too. Lassi → moru / chaas, unsalted or a pinch. No caffeine after 2pm." },
     { name: "Water", spec: "2.5–3 L", note: "More on gym days and in the SG heat" },
     { name: "Steps", spec: "a readout, not a target", note: "Walking days land near 8–10K; indoor days won't, and that's fine — the after-meal moves do the job. Shins: no sudden jumps in walking volume." },
@@ -213,6 +214,21 @@ const DATA = {
       ]
     },
     {
+      id: "reset_runwalk",
+      name: "Run-walk · treadmill",
+      tagline: "3 a week, never two days in a row · ~25 min",
+      blurb: "Jog a bit, walk a bit, build up over 6 weeks. Treadmill at 1% — softer than the road. Easy jog: you could chat. Short, quick steps, land under your hips, not out in front — that's what spares the shins and the back.",
+      warmup: "5 min brisk walk",
+      blocks: [
+        {
+          title: "Main",
+          exercises: [
+            { name: "Run-walk intervals", sets: 1, reps: "see the ladder", note: "Your week of run-walk (not the program week): 1 → 1 min jog / 2 min walk × 6. 2 → 1 / 1½ × 7. 3 → 2 / 2 × 5. 4 → 3 / 2 × 4. 5 → 4 / 1½ × 4. 6 → 5 / 1 × 4. Move up only when the week felt easy. Tingling down the leg or shin pain mid-run → walk the rest. Sore shins or back next morning → bike today, repeat the week. Log minutes + jog speed.", inputMode: "cardio", machines: ["Treadmill", "Outdoor"], sub: "Shins or back grumbling → fast incline walk, same minutes." }
+          ]
+        }
+      ]
+    },
+    {
       id: "reset_z2",
       name: "Easy cardio · any machine",
       tagline: "Optional · easy engine work (Zone 2) · 25–60 min",
@@ -237,7 +253,7 @@ const DATA = {
         {
           title: "Main",
           exercises: [
-            { name: "1 min hard / 2 min easy", sets: 1, reps: "6 rounds → build to 8", note: "Hard = can only say a few words, NOT an all-out sprint. Easy = full recovery pedalling. Add a round every 2 weeks. Log rounds + the hard-minute level. Bike first — easiest on your back and shins. Stairmaster only when the shins are quiet.", inputMode: "interval", machines: ["Bike", "Stairmaster"], sub: "Bike taken → Stairmaster, or fast uphill walking outside. No running." }
+            { name: "1 min hard / 2 min easy", sets: 1, reps: "6 rounds → build to 8", note: "Hard = can only say a few words, NOT an all-out sprint. Easy = full recovery pedalling. Add a round every 2 weeks. Log rounds + the hard-minute level. Bike first — easiest on your back and shins. Stairmaster only when the shins are quiet.", inputMode: "interval", machines: ["Bike", "Stairmaster"], sub: "Bike taken → Stairmaster, or fast uphill walking outside. No sprints." }
           ]
         },
         {
@@ -957,7 +973,7 @@ const DATA = {
 
   executionRules: [
     "The first block of every session is the MINIMUM — done = a full session. Only LIFTING sessions (A/B/C) count toward the week: 2 = full week, every week. 3 = bonus. Max 3 — feeling unstoppable? Spend it on a walk, not a 4th session. A specimen is 2 a week for 30 weeks, not 5 a week for 3. Swim, Zone 2, intervals, hill and Home 20 are bonus — they never replace a lift.",
-    "The musts: 2 lifts a week, the after-meal moves, the protein base, one fist of carbs a meal. Everything else in this app is a menu — pick what fits, skip the rest, no guilt. A 40-min walk, swim or hill once a week is the bonus, never counted as missed.",
+    "The musts: 2 lifts a week, cardio every day (run-walk 3 days, incline walk or bike the rest), the after-meal moves, the protein base, carbs = 1 fist at lunch, half at dinner, no snacking between meals. Everything else in this app is a menu — pick what fits, skip the rest, no guilt. A 40-min walk, swim or hill once a week is the bonus, never counted as missed.",
     "A week with 0 lifts → the next week, 1 lift counts as full. No catching up.",
     "Go in order A → B → C → A, whatever the weekday. Missed one? Just do the next one — no make-ups, no doubling up.",
     "Effort: first 2 sessions = only the first block, stop when 3–4 more reps were possible. Next 4 sessions = add one more block, 2–3 left. Then everything; the LAST set of each lift goes to 1–2 reps left (= you could have done 1–2 more), earlier sets 2–3.",
@@ -968,7 +984,7 @@ const DATA = {
     "Gym packed? Take the TAKEN? swap under the lift and keep moving.",
     "Slept under 6 hrs? First block only, easy — or a 30-min walk instead.",
     "Dips: fine in small doses — assisted, shallow (upper arms level with the floor), 2 sets max, never to failure. Shoulder pinch rule: sharp or pinching pain at the front of the shoulder = stop that exercise today, use the swap. A dull muscle burn is fine. Pinched two sessions running → drop back to last week's set count.",
-    "No running — bike, walk, swim and stairs build the same engine. Leg pain or tingling mid-lift, sore shins, a shoulder pinch, jaw or back flaring → the Pain fixes card (Protocol) has the exact move.",
+    "Running = run-walk only, on the treadmill, built up over 6 weeks (Run-walk card), never two days in a row. Leg pain or tingling mid-lift, sore shins, a shoulder pinch, jaw or back flaring → the Pain fixes card (Protocol) has the exact move.",
     "Breathe out on every push, pull and stand — never hold your breath to grind out a rep. If the last rep needs a breath-hold, skip it. Pounding headache, dizziness or blurred vision → stop the session. Chest pressure or tightness, pain spreading to the jaw, arm or upper belly, or breathlessness far beyond the effort that doesn't settle within 5 min of rest — in the gym or on a walk → call 995. Got a cuff and it reads 160/100 or higher → no heavy sets today, walk instead.",
     "Pain: next-day soreness ≤3/10 is fine. Joint pain still there next morning → no load increase, go lighter or swap. Sharp pain → stop that exercise.",
     "First block only two sessions running (after the first 6)? Still a full session. Next time you have 10 spare minutes, add block 2 — that's where legs and arms live.",
@@ -988,8 +1004,8 @@ const DATA = {
 
   // Reset: one place for every pain — what fixes it, what to do on a bad day.
   painFixes: [
-    { title: "Sciatica (low back → down the leg)", body: "Fix: bird dog, side plank and curl-up most days (daily card) — spine endurance is what calms it, usually 6–12 weeks. Walk every day; stand up every 45 min at the desk. Hinges (RDL, swing) with a flat back; no running. Bad day: just those 3 moves + a 15-min walk, skip the gym hinges. Losing the belly takes load off the spine too. Painkillers: paracetamol first. Ibuprofen / naproxen / diclofenac raise blood pressure and load the kidneys — 3 days in a row at most, never on a hot, hike or fasting day, with water; gels are fine. One flat rule: numb saddle area, new bladder/bowel trouble, or a leg getting weaker = get seen today, don't train." },
-    { title: "Shin splints", body: "Fix: calf raises with the knee bent (warm-up) + tib raises — stronger calves absorb the pounding. Bike is your cardio, no running or jumping, steps up ~1K a week, decent shoes. Sore next morning → bike only for a week. Usually settles in 4–8 weeks." },
+    { title: "Sciatica (low back → down the leg)", body: "Fix: bird dog, side plank and curl-up most days (daily card) — spine endurance is what calms it, usually 6–12 weeks. Walk every day; stand up every 45 min at the desk. Hinges (RDL, swing) with a flat back. Run-walk only, short quick steps; tingling mid-run = walk the rest. Bad day: just those 3 moves + a 15-min walk, skip the gym hinges. Losing the belly takes load off the spine too. Painkillers: paracetamol first. Ibuprofen / naproxen / diclofenac raise blood pressure and load the kidneys — 3 days in a row at most, never on a hot, hike or fasting day, with water; gels are fine. One flat rule: numb saddle area, new bladder/bowel trouble, or a leg getting weaker = get seen today, don't train." },
+    { title: "Shin splints", body: "Fix: calf raises with the knee bent (warm-up) + tib raises — stronger calves absorb the pounding. Run-walk on the treadmill only (short quick steps, never two days in a row), no jumping, steps up ~1K a week, decent shoes. Sore next morning → bike only for a week. Usually settles in 4–8 weeks." },
     { title: "Tight right rhomboid (between the shoulder blades)", body: "It's usually overworked and stretched, not short — so strengthen it. Chest-supported row with a full reach forward, rear-delt fly, open book on your left side. Desk: screen at eye level, elbows supported, mouse close to the body. Spasm right now: heat 15 min, then slow shoulder rolls and the open book — don't yank it into a hard stretch. A ball against the wall on the spot, 60–90 s, eases the knot. Spasms come more with a hunched day, dehydration and clenching your jaw — the next card." },
     { title: "Jaw pain + face twitching", body: "Usually jaw clenching — stress, focus, heavy lifts, often at night too — and it ties into the upper-back and neck tension. Rest position all day: lips together, teeth apart, tongue on the roof of the mouth. Warm cloth on the jaw 10 min, then rub the cheek muscle in small circles 1–2 min. Skip gum and very chewy food for a while; small bites. Lifting: breathe out, don't grit your teeth. Face / eyelid twitches are almost always harmless — they flare with caffeine, stress, short sleep and screen days, and fade as those settle. Wake with a sore jaw = night clenching." },
     { title: "Stiff left ankle", body: "Fix: knee-to-wall rocks (12 left, 8 right) every warm-up, heels raised on squats, slow calf raises. Measured at Day 0 and week 10 — expect a few cm of gain." },
