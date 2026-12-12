@@ -2602,3 +2602,8 @@ body::after {
 .info-spec { flex: 0 1 auto; max-width: 100%; margin-left: auto; white-space: normal; }
 /* Unit stays visible after you type (min · laps · rounds) */
 .set-unit { font-size: 12px; color: var(--text-faint); margin: 0 6px 0 2px; }
+
+/* Swim / run quick log under the workout */
+.cardio-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.cardio-row:last-child { border-bottom: 0; }
+.cardio-name { font-size: 15px; color: var(--text); }

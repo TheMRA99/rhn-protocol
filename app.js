@@ -1656,6 +1656,7 @@ function renderToday() {
   renderOffice();
   renderModeBanner();
 
+  renderCardioCard();
   applyResetLayout();
 
   const w = getWorkout(state.selectedWorkout);
@@ -1700,12 +1701,61 @@ function applyResetLayout() {
   // Prayer card after the workout; program switcher lives on the Protocol tab.
   const prayer = document.getElementById('prayerCard');
   const workout = document.getElementById('workoutCard');
-  if (r && prayer && workout && workout.nextElementSibling !== prayer) workout.after(prayer);
+  const above = document.getElementById('cardioCard') || workout;
+  if (r && prayer && above && above.nextElementSibling !== prayer) above.after(prayer);
   const sw = document.querySelector('.program-switcher');
   const proto = document.getElementById('view-protocol');
   if (sw && proto && sw.parentElement !== proto) proto.prepend(sw);
   document.querySelector('.logo-mark').textContent = r ? 'RHN' : 'RHN Protocol';
   document.querySelector('.logo-sub').innerHTML = `${r ? (weekNumber() >= 20 ? 'RHN 2.0 · ' : weekNumber() >= 14 && weekNumber() <= 18 ? 'Ramadan · ' : 'Reset · ') : ''}Wk <span id="currentWeek">${weekNumber()}</span>/${r ? DATA.totalWeeks : 16}`;
+}
+
+// Quick cardio log under the workout: swim / run-walk / easy cardio / hill, without switching today's session.
+const CARDIO_QUICK = ['reset_swim', 'reset_runwalk', 'reset_z2', 'reset_hill'];
+function renderCardioCard() {
+  let card = document.getElementById('cardioCard');
+  const workout = document.getElementById('workoutCard');
+  if (!isReset() || !workout) { if (card) card.hidden = true; return; }
+  if (!card) {
+    card = document.createElement('section');
+    card.id = 'cardioCard';
+    card.className = 'card';
+  }
+  if (workout.nextElementSibling !== card) workout.after(card);
+  card.hidden = false;
+  const dKey = today();
+  const rows = CARDIO_QUICK.map(id => {
+    const w = getWorkout(id);
+    const b = w?.blocks[0];
+    const ex = b?.exercises[0];
+    if (!ex) return '';
+    const sd = state.setLog[dKey]?.[id]?.[`${b.title}::0`]?.[0] || {};
+    const inputs = inputFieldsForMode('cardio', ex).map(f =>
+      `<input type="number" aria-label="${esc(f.label)}" value="${esc(sd[f.key] ?? '')}" data-field="${f.key}" inputmode="${f.inputmode}" style="width:${f.width}px" /><span class="set-unit">${esc(f.label)}</span>`).join('');
+    return `<div class="cardio-row" data-id="${id}"><span class="cardio-name">${esc(EXTRA_LABEL[id])}${sd.done ? ' ✓' : ''}</span><div class="set-input${sd.done ? ' done' : ''}">${inputs}</div></div>`;
+  }).join('');
+  card.innerHTML = `<header class="card-header"><h2>Swim / run today</h2><span class="card-meta">type it in · logs itself</span></header>${rows}`;
+  card.querySelectorAll('.cardio-row').forEach(row => row.querySelectorAll('input').forEach(input => input.addEventListener('change', () => {
+    const id = row.dataset.id;
+    const w = getWorkout(id);
+    const exKey = `${w.blocks[0].title}::0`;
+    const day = (state.setLog[dKey] = state.setLog[dKey] || {});
+    const wl = (day[id] = day[id] || {});
+    const sets = (wl[exKey] = wl[exKey] || []);
+    const sd = (sets[0] = sets[0] || {});
+    sd[input.dataset.field] = input.value;
+    sd.done = ['min', 'level'].some(k => sd[k] !== undefined && sd[k] !== '');
+    const logged = state.sessions.some(x => x.date === dKey && x.workoutId === id);
+    if (sd.done && !logged) {
+      state.sessions.push({ date: dKey, workoutId: id, name: w.name, auto: 'set' });
+      showToast(`${w.name} logged ✓`);
+    } else if (!sd.done && logged) {
+      state.sessions = state.sessions.filter(x => !(x.date === dKey && x.workoutId === id && x.auto === 'set'));
+    }
+    save();
+    renderToday();
+    renderHeader();
+  })));
 }
 
 // ===== Reset helpers: labels, effort, holidays, comebacks =====
