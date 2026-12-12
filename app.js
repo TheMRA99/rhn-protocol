@@ -969,7 +969,6 @@ function computeStreak() {
 // ========== TODAY: DAY PICKER ==========
 // Reset: the week is 2–3 lifts. Extras live behind one toggle so the picker
 // never looks like a to-do list.
-let extrasOpen = false;
 function resetExtrasFor(wk) {
   const ram = isRamadanHold(wk);
   return RESET_EXTRAS.filter(id => {
@@ -981,7 +980,7 @@ const EXTRA_LABEL = { reset_runwalk: 'Run-walk', reset_swim: 'Swim', reset_z2: '
 function renderResetPicker(wrap, done, next) {
   const wk = weekNumber();
   const extras = resetExtrasFor(wk);
-  const open = extrasOpen || extras.includes(state.selectedWorkout);
+  const open = !uiCollapsed('extras') || extras.includes(state.selectedWorkout);
   const lifts = DAY_SEQUENCE_RESET.map(id => {
     const w = getWorkout(id);
     const isDone = done.has(id);
@@ -1003,7 +1002,7 @@ function renderResetPicker(wrap, done, next) {
   wrap.innerHTML = lifts
     + `<button type="button" class="extras-toggle" id="extrasToggle" aria-expanded="${open}">${open ? 'Optional extras ▴' : '+ Optional extra · only if you feel like it'}</button>`
     + (open ? `<div class="extras-row">${chips}<div class="extras-note">Nice to have, never required. They don't replace a lift.</div></div>` : '');
-  wrap.querySelector('#extrasToggle').addEventListener('click', () => { extrasOpen = !open; renderDayPicker(); });
+  wrap.querySelector('#extrasToggle').addEventListener('click', () => { setUiCollapsed('extras', open); renderDayPicker(); });
   wrap.querySelectorAll('.extra-chip').forEach(b => b.addEventListener('click', () => {
     setSelectedWorkoutForToday(b.dataset.id);
     save(); renderToday(); renderHeader();
@@ -1685,6 +1684,7 @@ function applyResetLayout() {
   const cue = document.querySelector('.workout-cue');
   if (cue) cue.innerHTML = r ? effortCue()
     : 'Working sets · stop <strong>1–2 reps shy of failure</strong> · slow 3-sec lower on isolation';
+  if (cue) cue.hidden = r && RESET_EXTRAS.includes(state.selectedWorkout); // lifting cue means nothing on swim / cardio
   // Workouts tab + Protocol copy that was written for the old 16-week RHN block
   const wHero = document.querySelector('#view-workouts .hero');
   if (wHero && r) {
