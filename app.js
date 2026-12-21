@@ -942,7 +942,7 @@ function renderHeader() {
   document.getElementById('dayBadge').textContent = ws ? (RESET_BADGE[ws.id] || ws.id.replace('homecore', 'Hc').replace('day', 'D').replace('oman', 'O')) : '—';
   const sd = state.startDate;
   document.getElementById('startDate').textContent = sd ? fmtDate(sd) : '--';
-  document.getElementById('todayDate').textContent = fmtDate(today());
+  document.getElementById('todayDate').textContent = fmtDate(today()) + seasonLine();
 }
 
 const STREAK_REST_ALLOWANCE = 2; // consecutive non-session days that don't break it
@@ -4201,7 +4201,42 @@ document.getElementById('resetBtn').addEventListener('click', () => {
 });
 
 // ========== INIT ==========
+// Festive look: 1–27 Dec and 1 Jan, every year. Decoration only, nothing saved.
+function season() {
+  const md = today().slice(5);
+  return md >= '12-01' && md <= '12-27' ? 'xmas' : md === '01-01' ? 'newyear' : '';
+}
+function seasonLine() {
+  const s = season();
+  if (!s) return '';
+  if (s === 'newyear') return ' · Happy New Year';
+  const n = 25 - Number(today().slice(8));
+  return ' · ' + (n > 1 ? `${n} sleeps to Xmas` : n === 1 ? 'Christmas Eve' : n === 0 ? 'Merry Christmas' : 'Still festive');
+}
+function dressUp() {
+  const s = season(), root = document.documentElement;
+  if ((root.dataset.season || '') === s) return;
+  document.querySelectorAll('.festive').forEach(n => n.remove());
+  if (!s) { delete root.dataset.season; return; }
+  root.dataset.season = s;
+  const add = (sel, html) => document.querySelector(sel).insertAdjacentHTML('afterbegin', html);
+  if (s === 'newyear') {
+    const burst = (x, y, r, c) => `<g class="fw" style="color:var(${c});transform-origin:${x}px ${y}px">${Array.from({ length: 12 }, (_, i) => {
+      const a = i * Math.PI / 6, at = d => `${(x + Math.cos(a) * d).toFixed(1)} ${(y + Math.sin(a) * d).toFixed(1)}`;
+      return `<path d="M${at(r * .38)}L${at(i % 2 ? r * .72 : r)}"/>`;
+    }).join('')}</g>`;
+    add('#view-today .hero', `<svg class="festive hero-art" viewBox="0 0 150 84" aria-hidden="true">${burst(34, 40, 24, '--wine-bright')}${burst(112, 30, 28, '--text')}${burst(74, 62, 18, '--text-faint')}<text x="146" y="80" text-anchor="end">${today().slice(0, 4)}</text></svg>`);
+    return;
+  }
+  const flake = (x, y, k, c) => `<g transform="translate(${x} ${y}) scale(${k})"><g class="flake" style="color:var(${c})">${[0, 60, 120, 180, 240, 300].map(d => `<path transform="rotate(${d})" d="M0 0V-38M0 -25l-9 -8M0 -25l9 -8M0 -13l-6 -6M0 -13l6 -6"/>`).join('')}</g></g>`;
+  add('#view-today .hero', `<svg class="festive hero-art" viewBox="0 0 150 84" aria-hidden="true">${flake(104, 42, 1, '--text-dim')}${flake(44, 26, .45, '--wine-bright')}${flake(56, 66, .3, '--text')}</svg>`);
+  const bulbs = ['--wine-bright', '--text', '--text-faint'];
+  add('main', `<svg class="festive lights" width="1110" height="22" aria-hidden="true"><path d="M0 1${' q30 12 60 0'.repeat(19)}"/>${Array.from({ length: 37 }, (_, i) => `<g class="bulb" style="color:var(${bulbs[i % 3]})"><circle cx="${15 + i * 30}" cy="12" r="8" opacity=".18"/><ellipse cx="${15 + i * 30}" cy="12" rx="2.8" ry="4"/></g>`).join('')}</svg>`);
+  add('.logo', `<svg class="festive hat" viewBox="0 0 40 30" aria-hidden="true"><path d="M5 23C8 8 20 2 34 12c-5-1-7 1-3 11z" fill="var(--wine)"/><rect x="2" y="21" width="32" height="7" rx="3.500" fill="var(--text)"/><circle cx="35" cy="13" r="4" fill="var(--text)"/></svg>`);
+}
+
 function renderAll() {
+  dressUp();
   renderHeader();
   renderBackupBanner();
   renderToday();

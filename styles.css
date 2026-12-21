@@ -2607,3 +2607,42 @@ body::after {
 .cardio-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
 .cardio-row:last-child { border-bottom: 0; }
 .cardio-name { font-size: 15px; color: var(--text); }
+
+/* ===== Festive look (html[data-season], set by dressUp) · snow white, silver and scarlet only ===== */
+html[data-season]::before, html[data-season]::after {
+  content: ''; position: fixed; left: 0; right: 0; top: calc(-1 * var(--tile)); bottom: 0; z-index: 5; pointer-events: none;
+  background-size: 300px var(--tile); animation: s-fall var(--fall) linear infinite;
+}
+html[data-season]::before {
+  --tile: 420px; --fall: 26s; --dot: #fff; opacity: .45;
+  background-image: radial-gradient(circle at 12% 9%, #fff 0 1.6px, transparent 2.2px), radial-gradient(circle at 71% 24%, var(--dot) 0 2.2px, transparent 3px),
+    radial-gradient(circle at 38% 47%, #fff 0 1.4px, transparent 2px), radial-gradient(circle at 88% 63%, #fff 0 1.8px, transparent 2.4px), radial-gradient(circle at 22% 82%, var(--dot) 0 2.4px, transparent 3.2px);
+}
+html[data-season]::after {
+  --tile: 310px; --fall: 34s; opacity: .28; background-size: 215px var(--tile);
+  background-image: radial-gradient(circle at 26% 18%, #fff 0 1px, transparent 1.6px), radial-gradient(circle at 82% 41%, #fff 0 1.2px, transparent 1.8px), radial-gradient(circle at 54% 77%, #fff 0 1px, transparent 1.6px);
+}
+html[data-season="newyear"]::before { --fall: 20s; --dot: var(--wine-bright); opacity: .6; }
+@keyframes s-fall { to { transform: translateY(var(--tile)); } }
+.festive { position: absolute; pointer-events: none; }
+.festive.lights { left: 0; top: 0; clip-path: inset(0); max-width: 100%; }
+.festive.lights path { fill: none; stroke: var(--line-bright); }
+.bulb { fill: currentColor; animation: s-blink 2.4s steps(1) infinite; }
+.bulb:nth-of-type(even) { animation-delay: -1.2s; }
+@keyframes s-blink { 50% { opacity: .35; } }
+html[data-season] .logo { position: relative; }
+.festive.hat { left: -7px; top: -13px; width: 32px; height: 24px; transform: rotate(-12deg); }
+html[data-season] .hero { position: relative; isolation: isolate; }
+html[data-season] .hero-meta { flex-wrap: wrap; row-gap: 4px; }
+html[data-season] .hero-eyebrow { white-space: nowrap; }
+.festive.hero-art { right: 0; top: 40px; width: 150px; height: 84px; z-index: -1; opacity: .7; }
+.flake { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; animation: s-spin 40s linear infinite; }
+@keyframes s-spin { to { transform: rotate(360deg); } }
+.fw { stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; animation: s-burst 2.8s ease-out infinite; }
+.fw:nth-of-type(2) { animation-delay: -1.9s; }
+.fw:nth-of-type(3) { animation-delay: -.9s; }
+@keyframes s-burst { 0% { transform: scale(.1); opacity: 0; } 25% { opacity: 1; } 60% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.12); opacity: 0; } }
+.hero-art text { font: 800 30px 'Bricolage Grotesque', system-ui, sans-serif; fill: var(--text); letter-spacing: -.02em; }
+@media (prefers-reduced-motion: reduce) {
+  html[data-season]::before, html[data-season]::after, .bulb, .flake, .fw { animation: none !important; }
+}
