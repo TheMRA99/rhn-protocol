@@ -4201,17 +4201,54 @@ document.getElementById('resetBtn').addEventListener('click', () => {
 });
 
 // ========== INIT ==========
-// Festive look: 1–27 Dec and 1–3 Jan, every year. Decoration only, nothing saved.
-function season() {
-  const md = today().slice(5);
-  return md >= '12-01' && md <= '12-27' ? 'xmas' : md >= '01-01' && md <= '01-03' ? 'newyear' : '';
+// Festive look on Singapore festival days. Decoration only, nothing saved.
+// Singapore festivals: [key, main day, lead-in days, days after]. Dates from MOM's 2027 holiday list; Pongal from the Tamil calendar.
+// shortcut: the moving festivals are listed for 2027 only; add 2028's when MOM publishes them (mid-2027).
+const FESTIVALS = [['pongal', '2027-01-15', 1, 2], ['cny', '2027-02-06', 2, 1], ['ramadan', RAMADAN_2027.start, 0, 29], ['raya', '2027-03-10', 0, 2],
+  ['haji', '2027-05-17', 1, 1], ['vesak', '2027-05-20', 1, 1], ['deepavali', '2027-10-28', 2, 1]];
+const FEST_NAME = { newyear: 'New Year', pongal: 'Pongal', cny: 'CNY', ramadan: 'Ramadan', raya: 'Hari Raya', haji: 'Hari Raya Haji', vesak: 'Vesak Day', national: 'National Day', deepavali: 'Deepavali', xmas: 'Xmas' };
+const FEST_HI = { newyear: 'Happy New Year', pongal: 'Happy Pongal', cny: 'Gong Xi Fa Cai', ramadan: 'Ramadan Mubarak', raya: 'Selamat Hari Raya', haji: 'Selamat Hari Raya Haji', vesak: 'Happy Vesak Day', national: 'Happy National Day', deepavali: 'Happy Deepavali', xmas: 'Merry Christmas' };
+function festival() {
+  const t = today(), y = t.slice(0, 4);
+  for (const [key, day, before, after] of [['newyear', y + '-01-01', 0, 2], ['national', y + '-08-09', 2, 0], ['xmas', y + '-12-25', 24, 2], ...FESTIVALS]) {
+    const n = Math.round((parseIso(day) - parseIso(t)) / 864e5);
+    if (n <= before && -n <= after) return { key, n };
+  }
+  return null;
 }
+function season() { const f = festival(); return f ? f.key : ''; }
 function seasonLine() {
-  const s = season();
-  if (!s) return '';
-  if (s === 'newyear') return ' · Happy New Year';
-  const n = 25 - Number(today().slice(8));
-  return ' · ' + (n > 1 ? `${n} sleeps to Xmas` : n === 1 ? 'Christmas Eve' : n === 0 ? 'Merry Christmas' : 'Still festive');
+  const f = festival();
+  if (!f) return '';
+  const { key, n } = f;
+  return ' · ' + (n > 1 ? `${n} sleeps to ${FEST_NAME[key]}` : n === 1 ? (key === 'xmas' ? 'Christmas Eve' : FEST_NAME[key] + ' tomorrow') : key === 'xmas' && n < 0 ? 'Still festive' : FEST_HI[key]);
+}
+// Hero picture for every festival but Christmas: one 132×92 drawing, coloured only through the --s-* tokens
+function festArt(key, year) {
+  const P = (n, f, sep = '') => Array.from({ length: n }, (_, i) => f(i)).join(sep);
+  const at = (x, y, a, d) => `${(x + Math.cos(a) * d).toFixed(1)} ${(y + Math.sin(a) * d).toFixed(1)}`;
+  const burst = (x, y, r, c, cls = 'fw') => `<g class="${cls}" style="color:var(${c});transform-origin:${x}px ${y}px">${P(12, i => `<path d="M${at(x, y, i * Math.PI / 6, r * .38)}L${at(x, y, i * Math.PI / 6, i % 2 ? r * .72 : r)}"/>`)}</g>`;
+  const star = (x, y, r, c) => `<path class="twinkle" d="M${P(10, i => at(x, y, Math.PI * i / 5 - Math.PI / 2, i % 2 ? r * .45 : r), 'L')}z" fill="var(${c})"/>`;
+  const moon = (x, y, r, c) => `<path d="M${x} ${y - r}A${r} ${r} 0 0 0 ${x} ${y + r}A${r * 1.25} ${r * 1.25} 0 0 1 ${x} ${y - r}z" fill="var(${c})"/>`;
+  const hang = (x, y, art) => `<g class="orn"><path class="wire" d="M${x} 0V${y}"/>${art}</g>`;
+  const lantern = (x, y, c) => hang(x, y, `<rect x="${x - 5}" y="${y}" width="10" height="4" rx="1" fill="var(--s-gold)"/><ellipse cx="${x}" cy="${y + 16}" rx="14" ry="12" fill="var(${c})"/><path d="M${x} ${y + 4}V${y + 28}M${x - 7} ${y + 6}Q${x - 12} ${y + 16} ${x - 7} ${y + 26}M${x + 7} ${y + 6}Q${x + 12} ${y + 16} ${x + 7} ${y + 26}" stroke="var(--s-gold)" fill="none" opacity=".6"/><rect x="${x - 5}" y="${y + 27}" width="10" height="4" rx="1" fill="var(--s-gold)"/><path d="M${x} ${y + 31}v10" stroke="var(--s-gold)" stroke-width="2"/>`);
+  const fu = (x, y) => hang(x, y, `<rect x="${x - 12}" y="${y + 5}" width="24" height="24" rx="3" transform="rotate(45 ${x} ${y + 17})" fill="var(--s-garnet)"/><text x="${x}" y="${y + 23}" text-anchor="middle" style="font:700 17px serif;letter-spacing:0">福</text>`);
+  const ketupat = (x, y, s, c) => hang(x, y - s, `<path d="M${x} ${y - s}L${x + s} ${y}L${x} ${y + s}L${x - s} ${y}z" fill="var(${c})"/><path d="M${x - s / 2} ${y - s / 2}L${x + s / 2} ${y + s / 2}M${x + s / 2} ${y - s / 2}L${x - s / 2} ${y + s / 2}" stroke="var(--s-pearl)" opacity=".6"/><path d="M${x} ${y + s}l-4 9M${x} ${y + s}l4 9" stroke="var(${c})" stroke-width="2"/>`);
+  const diya = (x, y) => `<circle cx="${x}" cy="${y - 9}" r="9" fill="var(--s-gold)" opacity=".2"/><path class="flame" d="M${x} ${y - 18}C${x + 5} ${y - 11} ${x + 4} ${y - 5} ${x} ${y - 4}C${x - 4} ${y - 5} ${x - 5} ${y - 11} ${x} ${y - 18}z" fill="var(--s-gold)"/><path d="M${x - 13} ${y - 3}H${x + 13}C${x + 11} ${y + 6} ${x - 11} ${y + 6} ${x - 13} ${y - 3}z" fill="var(--s-garnet)"/>`;
+  const lotus = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})">${[[-60, '--s-lilac'], [60, '--s-lilac'], [-30, '--s-pearl'], [30, '--s-pearl'], [0, '--s-rose']].map(([d, c]) => `<path transform="rotate(${d})" d="M0 0C-8 -10 -7 -22 0 -30C7 -22 8 -10 0 0z" fill="var(${c})"/>`).join('')}</g>`;
+  const text = t => `<text x="126" y="68" text-anchor="end">${t}</text>`;
+  const raya = moon(22, 28, 14, '--s-gold') + star(40, 16, 4, '--s-pearl') + ketupat(76, 40, 13, '--s-gold') + ketupat(110, 30, 10, '--s-rose');
+  return {
+    newyear: burst(30, 36, 19, '--s-gold') + burst(100, 26, 22, '--s-rose') + burst(64, 22, 14, '--s-lilac') + text(year),
+    national: burst(28, 32, 18, '--s-garnet') + burst(98, 24, 22, '--s-pearl') + burst(62, 20, 13, '--s-rose') + text('SG' + (year - 1965)),
+    cny: lantern(26, 6, '--s-garnet') + fu(66, 14) + lantern(106, 2, '--s-rose'),
+    ramadan: moon(46, 40, 24, '--s-gold') + star(76, 22, 6, '--s-pearl') + star(104, 46, 4, '--s-gold') + star(118, 16, 5, '--s-pearl') + star(88, 72, 3, '--s-pearl'),
+    raya, haji: raya,
+    vesak: `<circle cx="104" cy="24" r="17" fill="var(--s-pearl)" opacity=".14"/><circle cx="104" cy="24" r="10" fill="var(--s-pearl)"/>` + lotus(58, 74, 1.1) + lotus(98, 76, .65),
+    deepavali: `<g transform="translate(66 24)">${P(8, i => `<ellipse transform="rotate(${i * 45})" cy="-11" rx="4.5" ry="7.7" fill="var(${i % 2 ? '--s-lilac' : '--s-rose'})"/>`)}<circle r="5" fill="var(--s-gold)"/></g>` + diya(28, 64) + diya(66, 67) + diya(104, 64),
+    pongal: burst(100, 28, 20, '--s-gold', 'sun') + `<circle cx="100" cy="28" r="7" fill="var(--s-gold)"/>` +
+      `<path d="M36 41c-3-9 6-13 10-8c4-6 13-2 10 8z" fill="var(--s-pearl)"/><circle cx="46" cy="58" r="17" fill="var(--s-garnet)"/><rect x="34" y="38" width="24" height="6" rx="3" fill="var(--s-gold)"/><path d="M31 56H61" stroke="var(--s-gold)" stroke-width="2" opacity=".7"/>`,
+  }[key] || '';
 }
 function dressUp() {
   const s = season(), root = document.documentElement;
@@ -4220,14 +4257,7 @@ function dressUp() {
   if (!s) { delete root.dataset.season; return; }
   root.dataset.season = s;
   const add = (sel, html) => document.querySelector(sel).insertAdjacentHTML('afterbegin', html);
-  if (s === 'newyear') {
-    const burst = (x, y, r, c) => `<g class="fw" style="color:var(${c});transform-origin:${x}px ${y}px">${Array.from({ length: 12 }, (_, i) => {
-      const a = i * Math.PI / 6, at = d => `${(x + Math.cos(a) * d).toFixed(1)} ${(y + Math.sin(a) * d).toFixed(1)}`;
-      return `<path d="M${at(r * .38)}L${at(i % 2 ? r * .72 : r)}"/>`;
-    }).join('')}</g>`;
-    add('#view-today .hero', `<svg class="festive hero-art" viewBox="0 0 150 84" aria-hidden="true">${burst(34, 40, 24, '--wine-bright')}${burst(112, 30, 28, '--text')}${burst(74, 62, 18, '--text-faint')}<text x="146" y="80" text-anchor="end">${today().slice(0, 4)}</text></svg>`);
-    return;
-  }
+  if (s !== 'xmas') return add('#view-today .hero', `<svg class="festive hero-art" viewBox="0 0 132 92" aria-hidden="true">${festArt(s, +today().slice(0, 4))}</svg>`);
   const flake = (x, y, k, c) => `<g transform="translate(${x} ${y}) scale(${k})"><g class="flake" style="color:var(${c})">${[0, 60, 120, 180, 240, 300].map(d => `<path transform="rotate(${d})" d="M0 0V-38M0 -25l-9 -8M0 -25l9 -8M0 -13l-6 -6M0 -13l6 -6"/>`).join('')}</g></g>`;
   add('#view-today .hero', `<svg class="festive hero-art" viewBox="0 0 150 84" aria-hidden="true">${flake(104, 42, 1, '--text-dim')}${flake(44, 26, .45, '--wine-bright')}${flake(56, 66, .3, '--text')}</svg>`);
   const bulbs = ['--wine-bright', '--text', '--text-faint'];
