@@ -4201,10 +4201,10 @@ document.getElementById('resetBtn').addEventListener('click', () => {
 });
 
 // ========== INIT ==========
-// Festive look: 1–27 Dec and 1 Jan, every year. Decoration only, nothing saved.
+// Festive look: 1–27 Dec and 1–3 Jan, every year. Decoration only, nothing saved.
 function season() {
   const md = today().slice(5);
-  return md >= '12-01' && md <= '12-27' ? 'xmas' : md === '01-01' ? 'newyear' : '';
+  return md >= '12-01' && md <= '12-27' ? 'xmas' : md >= '01-01' && md <= '01-03' ? 'newyear' : '';
 }
 function seasonLine() {
   const s = season();
