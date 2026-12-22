@@ -2660,7 +2660,6 @@ html[data-season] .logo { position: relative; }
 .festive.hat { left: -7px; top: -13px; width: 32px; height: 24px; transform: rotate(-12deg); }
 html[data-season] .hero { position: relative; isolation: isolate; }
 html[data-season] .hero-meta { flex-wrap: wrap; row-gap: 4px; }
-html[data-season] .hero-eyebrow { white-space: nowrap; }
 .festive.hero-art { right: 0; top: 40px; width: 150px; height: 84px; z-index: -1; opacity: .7; }
 .flake { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; animation: s-spin 40s linear infinite; }
 .hero-art .wire { fill: none; stroke: var(--line-bright); }

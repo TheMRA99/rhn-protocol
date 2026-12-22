@@ -4212,7 +4212,7 @@ function festival() {
   const t = today(), y = t.slice(0, 4);
   for (const [key, day, before, after] of [['newyear', y + '-01-01', 0, 2], ['national', y + '-08-09', 2, 0], ['xmas', y + '-12-25', 24, 2], ...FESTIVALS]) {
     const n = Math.round((parseIso(day) - parseIso(t)) / 864e5);
-    if (n <= before && -n <= after) return { key, n };
+    if (n <= before && -n <= after) return { key, n, last: -n === after };
   }
   return null;
 }
@@ -4220,9 +4220,21 @@ function season() { const f = festival(); return f ? f.key : ''; }
 function seasonLine() {
   const f = festival();
   if (!f) return '';
-  const { key, n } = f;
-  return ' · ' + (n > 1 ? `${n} sleeps to ${FEST_NAME[key]}` : n === 1 ? (key === 'xmas' ? 'Christmas Eve' : FEST_NAME[key] + ' tomorrow') : key === 'xmas' && n < 0 ? 'Still festive' : FEST_HI[key]);
+  const { key, n } = f, nb = t => ' · ' + t.replace(/ /g, '\u00a0'); // greeting never splits mid-phrase
+  if (key === 'ramadan') return nb(ramadanNote(1 - n, f.last)[0]);
+  return nb(n > 1 ? `${n} sleeps to ${FEST_NAME[key]}` : n === 1 ? (key === 'xmas' ? 'Christmas Eve' : FEST_NAME[key] + ' tomorrow') : key === 'xmas' && n < 0 ? 'Still festive' : FEST_HI[key]);
 }
+// Ramadan day d (1–30). Each night starts at the previous day's maghrib, so the odd nights 21–29 of the last ten begin on days 20–28.
+function ramadanNote(d, last) {
+  if (last) return ['Hari Raya tomorrow', '✨'];
+  if (d === 1) return ['Ramadan Mubarak', '🌙'];
+  if (d === 17) return ['Nuzul Al-Quran', '🤲'];
+  if (d === 20) return ['Last 10 nights begin', '🤲'];
+  if (d > 20 && d % 2 === 0) return ['Seek Laylatul Qadr tonight', '🤲'];
+  return [d > 20 ? `Day ${d} · last 10 nights` : `Ramadan, day ${d}`, '🌙'];
+}
+// the picture: from day 20 the Ramadan sky gets pelita lamps for the last ten nights
+const artKey = f => !f ? '' : f.key === 'ramadan' && f.n <= -19 ? 'ramadan10' : f.key;
 // Hero picture for every festival but Christmas: one 132×92 drawing, coloured only through the --s-* tokens
 function festArt(key, year) {
   const P = (n, f, sep = '') => Array.from({ length: n }, (_, i) => f(i)).join(sep);
@@ -4243,6 +4255,7 @@ function festArt(key, year) {
     national: burst(28, 32, 18, '--s-garnet') + burst(98, 24, 22, '--s-pearl') + burst(62, 20, 13, '--s-rose') + text('SG' + (year - 1965)),
     cny: lantern(26, 6, '--s-garnet') + fu(66, 14) + lantern(106, 2, '--s-rose'),
     ramadan: moon(46, 40, 24, '--s-gold') + star(76, 22, 6, '--s-pearl') + star(104, 46, 4, '--s-gold') + star(118, 16, 5, '--s-pearl') + star(88, 72, 3, '--s-pearl'),
+    ramadan10: moon(38, 30, 18, '--s-gold') + star(66, 14, 5, '--s-pearl') + star(96, 26, 4, '--s-gold') + star(120, 10, 4, '--s-pearl') + diya(66, 67) + diya(92, 67) + diya(118, 67),
     raya, haji: raya,
     vesak: `<circle cx="104" cy="24" r="17" fill="var(--s-pearl)" opacity=".14"/><circle cx="104" cy="24" r="10" fill="var(--s-pearl)"/>` + lotus(58, 74, 1.1) + lotus(98, 76, .65),
     deepavali: `<g transform="translate(66 24)">${P(8, i => `<ellipse transform="rotate(${i * 45})" cy="-11" rx="4.5" ry="7.7" fill="var(${i % 2 ? '--s-lilac' : '--s-rose'})"/>`)}<circle r="5" fill="var(--s-gold)"/></g>` + diya(28, 64) + diya(66, 67) + diya(104, 64),
@@ -4251,13 +4264,13 @@ function festArt(key, year) {
   }[key] || '';
 }
 function dressUp() {
-  const s = season(), root = document.documentElement;
-  if ((root.dataset.season || '') === s) return;
+  const s = season(), art = artKey(festival()), root = document.documentElement;
+  if ((root.dataset.art || '') === art) return;
   document.querySelectorAll('.festive').forEach(n => n.remove());
-  if (!s) { delete root.dataset.season; return; }
-  root.dataset.season = s;
+  if (!s) { delete root.dataset.season; delete root.dataset.art; return; }
+  root.dataset.season = s; root.dataset.art = art;
   const add = (sel, html) => document.querySelector(sel).insertAdjacentHTML('afterbegin', html);
-  if (s !== 'xmas') return add('#view-today .hero', `<svg class="festive hero-art" viewBox="0 0 132 92" aria-hidden="true">${festArt(s, +today().slice(0, 4))}</svg>`);
+  if (s !== 'xmas') return add('#view-today .hero', `<svg class="festive hero-art" viewBox="0 0 132 92" aria-hidden="true">${festArt(art, +today().slice(0, 4))}</svg>`);
   const flake = (x, y, k, c) => `<g transform="translate(${x} ${y}) scale(${k})"><g class="flake" style="color:var(${c})">${[0, 60, 120, 180, 240, 300].map(d => `<path transform="rotate(${d})" d="M0 0V-38M0 -25l-9 -8M0 -25l9 -8M0 -13l-6 -6M0 -13l6 -6"/>`).join('')}</g></g>`;
   add('#view-today .hero', `<svg class="festive hero-art" viewBox="0 0 150 84" aria-hidden="true">${flake(104, 42, 1, '--text-dim')}${flake(44, 26, .45, '--wine-bright')}${flake(56, 66, .3, '--text')}</svg>`);
   const bulbs = ['--wine-bright', '--text', '--text-faint'];
