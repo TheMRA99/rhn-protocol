@@ -942,7 +942,8 @@ function renderHeader() {
   document.getElementById('dayBadge').textContent = ws ? (RESET_BADGE[ws.id] || ws.id.replace('homecore', 'Hc').replace('day', 'D').replace('oman', 'O')) : '—';
   const sd = state.startDate;
   document.getElementById('startDate').textContent = sd ? fmtDate(sd) : '--';
-  document.getElementById('todayDate').textContent = fmtDate(today()) + seasonLine();
+  const fd = festival(); // main day: the greeting shimmers
+  document.getElementById('todayDate').innerHTML = esc(fmtDate(today())) + (fd && fd.n === 0 ? ` · <span class="fest-hi">${esc(FEST_HI[fd.key])}</span>` : esc(seasonLine()));
 }
 
 const STREAK_REST_ALLOWANCE = 2; // consecutive non-session days that don't break it
@@ -4307,17 +4308,48 @@ function festBand(key, w, skip = 0) {
   const charm = charms[{ haji: 'raya', ramadan10: 'ramadan' }[key] || key] || charms.newyear, n = Math.ceil(w / 30);
   return `<path class="wire" d="M0 2${' q15 8 30 0'.repeat(n)}"/>` + fP(n, i => 15 + i * 30 > w - skip ? '' : `<g class="charm" style="animation-delay:-${(i * .37 % 3).toFixed(2)}s">${charm(15 + i * 30, i)}</g>`);
 }
-// The big moment: on a festival's main day, one full-screen show the first time the app opens that day. Never blocks a tap.
-function festCelebrate(f, iso, key) {
+// The big moment: on a festival's main day, the first time the app opens that day — rockets climb and burst in three
+// waves (lanterns float up on the calmer days), confetti falls and the greeting fills the screen. Never blocks a tap.
+function festCelebrate(f, iso, key, hello) {
   if (!f || f.n !== 0 || f.key === 'ramadan' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   try { if (localStorage.getItem(key) === iso) return; localStorage.setItem(key, iso); } catch (_) { return; }
   const w = innerWidth, h = innerHeight, C = ['--s-gold', '--s-rose', '--s-pearl', '--s-lilac', '--s-garnet'];
-  // calm days get lanterns floating up; the rest get fireworks
-  const show = ['vesak', 'pongal', 'haji'].includes(f.key)
-    ? fP(20, i => { const x = Math.round(w * (i + .5) / 20), y = h + 30 + i % 3 * 25; return `<g class="rise" style="color:var(${C[i % 5]});animation-delay:${(i * .37 % 1.2).toFixed(2)}s"><circle cx="${x}" cy="${y}" r="${12 + i % 3 * 4}" fill="currentColor" opacity=".18"/><circle cx="${x}" cy="${y}" r="${4 + i % 3 * 2}" fill="currentColor"/></g>`; })
-    : fP(14, i => fBurst(Math.round(w * (.12 + .76 * (i * .618 % 1))), Math.round(h * (.08 + .5 * ((i * .382 + .1) % 1))), 40 + i % 3 * 20, C[i % 5], 'fw', `animation-delay:${(i * .22).toFixed(2)}s`));
-  document.body.insertAdjacentHTML('beforeend', `<svg class="fest-show" viewBox="0 0 ${w} ${h}" aria-hidden="true">${show}</svg>`);
-  setTimeout(() => document.querySelectorAll('.fest-show').forEach(n => n.remove()), 4800);
+  const calm = ['vesak', 'pongal', 'haji'].includes(f.key);
+  const sky = calm
+    ? fP(30, i => { const x = Math.round(w * ((i * .618 + .05) % 1)), y = h + 30 + i % 3 * 25, d = ((i % 15) * .17 + (i >= 15 ? 1.6 : 0)).toFixed(2); return `<g class="rise" style="color:var(${C[i % 5]});animation-delay:${d}s"><circle cx="${x}" cy="${y}" r="${12 + i % 3 * 4}" fill="currentColor" opacity=".18"/><circle cx="${x}" cy="${y}" r="${4 + i % 3 * 2}" fill="currentColor"/></g>`; })
+    : fP(18, i => {
+      const x = Math.round(w * (.1 + .8 * (i * .618 % 1))), y = Math.round(h * (.1 + .42 * ((i * .382 + .1) % 1))), t = Math.floor(i / 6) * 1.9 + (i % 6) * .3, r = 46 + i % 3 * 22;
+      return `<path class="trail" d="M${x} ${h}V${y}" style="color:var(${C[i % 5]});--len:${h - y}px;animation-delay:${t.toFixed(2)}s"/>`
+        + fBurst(x, y, r, C[i % 5], 'fw', `animation-delay:${(t + .55).toFixed(2)}s`) + fBurst(x, y, r * .55, C[(i + 2) % 5], 'fw', `animation-delay:${(t + .7).toFixed(2)}s`);
+    });
+  const confetti = fP(40, i => `<rect class="conf" x="${Math.round(w * (i * .618 % 1))}" y="-20" width="6" height="11" rx="1.5" fill="var(${C[i % 5]})" style="--dx:${(i % 7 - 3) * 14}px;animation-delay:${(1 + i * .37 % 3).toFixed(2)}s;animation-duration:${(2.6 + i % 4 * .5).toFixed(1)}s"/>`);
+  const fs = hello ? Math.min(38, Math.floor(w * 1.7 / [...hello].length)) : 0;
+  const words = hello ? `<text class="fest-hello" x="${w / 2}" y="${Math.round(h * .42)}" text-anchor="middle" style="font-size:${fs}px">${esc(hello)}</text>` : '';
+  document.body.insertAdjacentHTML('beforeend', `<svg class="fest-show" viewBox="0 0 ${w} ${h}" aria-hidden="true">${sky}${confetti}${words}</svg>`);
+  setTimeout(() => document.querySelectorAll('.fest-show').forEach(n => n.remove()), 7800);
+}
+// Festival shapes drifting over the whole screen for the full festival window
+const FEST_SHAPE = {
+  flake: '<path d="M10 1v18M2.2 5.5l15.6 9M2.2 14.5l15.6-9M10 4l-2.5-2.5M10 4l2.5-2.5M10 16l-2.5 2.5M10 16l2.5 2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/>',
+  blossom: fP(5, k => `<circle transform="rotate(${k * 72} 10 10)" cx="10" cy="5" r="3.6" fill="currentColor"/>`) + '<circle cx="10" cy="10" r="2.2" fill="var(--s-gold)"/>',
+  coin: '<path d="M10 2a8 8 0 1 0 0 16a8 8 0 1 0 0-16zM7.5 7.5h5v5h-5z" fill="currentColor" fill-rule="evenodd"/>',
+  star: '<path d="M10 1l2.6 6 6.4.6-4.9 4.2 1.5 6.3L10 14.8l-5.6 3.3 1.5-6.3L1 7.6l6.4-.6z" fill="currentColor"/>',
+  petal: '<path d="M10 1C15 6 15 14 10 19C5 14 5 6 10 1z" fill="currentColor"/>',
+  spark: '<path d="M10 0l2 8 8 2-8 2-2 8-2-8-8-2 8-2z" fill="currentColor"/>',
+  confetti: '<rect x="6" y="2" width="8" height="16" rx="1.5" fill="currentColor"/>',
+  ketupat: '<path d="M10 1l9 9-9 9-9-9z" fill="currentColor"/><path d="M5.5 5.5l9 9M14.5 5.5l-9 9" stroke="var(--s-pearl)" opacity=".55"/>',
+};
+const FEST_SKY = { xmas: ['flake'], newyear: ['confetti', 'star', 'spark'], cny: ['blossom', 'coin'], ramadan: ['star'], ramadan10: ['star'], raya: ['ketupat', 'star'],
+  haji: ['ketupat', 'star'], vesak: ['petal'], national: ['confetti', 'star'], deepavali: ['spark'], pongal: ['spark', 'petal'] };
+function festSky(key) {
+  const shapes = FEST_SKY[key];
+  if (!shapes) return '';
+  const C = key === 'xmas' ? ['--s-pearl'] : key.startsWith('ramadan') ? ['--s-gold', '--s-pearl'] : ['--s-gold', '--s-rose', '--s-pearl', '--s-lilac', '--s-garnet'];
+  const mode = key.startsWith('ramadan') ? 'still' : key === 'deepavali' ? 'rise' : '';
+  return `<div class="fest-sky festive ${mode}" aria-hidden="true">${fP(18, i => {
+    const s = 10 + i * 7 % 12, d = 10 + i * 3.7 % 8;
+    return `<i style="left:${(i * 61.8 % 100).toFixed(1)}%;width:${s}px;height:${s}px;color:var(${C[i % C.length]});${mode === 'still' ? `top:${i * 37 % 72 + 4}%;animation-delay:-${(i * .7 % 2.6).toFixed(1)}s` : `animation-duration:${d.toFixed(1)}s;animation-delay:-${(i * 1.9 % d).toFixed(1)}s`}"><svg viewBox="0 0 20 20">${FEST_SHAPE[shapes[i % shapes.length]]}</svg></i>`;
+  })}</div>`;
 }
 // Hero picture for every festival but Christmas: one 132×92 drawing, coloured only through the --s-* tokens
 function festArt(key, year) {
@@ -4360,7 +4392,8 @@ function dressUp() {
   const add = (sel, html) => document.querySelector(sel).insertAdjacentHTML('afterbegin', html);
   add('main', `<svg class="festive lights" width="1110" height="30" aria-hidden="true">${festBand(art, 1110)}</svg>`);
   if (FEST_HAT[s]) add('.logo', `<svg class="festive hat" viewBox="0 0 40 30" aria-hidden="true">${FEST_HAT[s]}</svg>`);
-  festCelebrate(f, today(), 'rhn-fest-show');
+  festCelebrate(f, today(), 'rhn-fest-show', FEST_HI[s]);
+  add('body', festSky(art));
   if (s !== 'xmas') return add('#view-today .hero', `<svg class="festive hero-art" viewBox="0 0 132 92" aria-hidden="true">${festArt(art, +today().slice(0, 4))}</svg>`);
   const flake = (x, y, k, c) => `<g transform="translate(${x} ${y}) scale(${k})"><g class="flake" style="color:var(${c})">${[0, 60, 120, 180, 240, 300].map(d => `<path transform="rotate(${d})" d="M0 0V-38M0 -25l-9 -8M0 -25l9 -8M0 -13l-6 -6M0 -13l6 -6"/>`).join('')}</g></g>`;
   add('#view-today .hero', `<svg class="festive hero-art" viewBox="0 0 150 84" aria-hidden="true">${flake(104, 42, 1, '--text-dim')}${flake(44, 26, .45, '--wine-bright')}${flake(56, 66, .3, '--text')}</svg>`);
