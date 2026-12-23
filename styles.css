@@ -2667,3 +2667,11 @@ html[data-season] .hero-meta { flex-wrap: wrap; row-gap: 4px; }
 @media (prefers-reduced-motion: reduce) {
   html[data-season]::before, html[data-season]::after, .bulb, .flake, .orn, .fw, .sun, .twinkle, .flame { animation: none !important; }
 }
+
+/* Consistency strip + book-it line */
+.week-strip { margin-top: 6px; color: var(--text-faint); font-size: 13px; letter-spacing: .04em; }
+.week-strip .ws-full { color: var(--wine-bright); font-weight: 700; }
+.week-strip .ws-some { color: var(--text-dim); }
+.week-strip strong { color: var(--text); }
+.book-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.book-line input { background: var(--bg-2); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font: inherit; min-height: 44px; color-scheme: dark; }

@@ -1057,6 +1057,7 @@ function renderDayPicker() {
       } else {
         statusEl.innerHTML = `This week <strong>${counted} of ${full}</strong>${isHolidayWeek(wk) ? ' (holidays: any session counts)' : full === 1 ? ' lift (fresh-start week)' : ' lifts'}${extraTxt} · next <strong>Session ${RESET_BADGE[next] || 'A'}</strong> · ${full} = a full week`;
       }
+      statusEl.innerHTML += weekStrip(wk);
     } else {
     const nextLabel = next ? (state.program === 'oman' ? 'Oman ' : 'Day ') + (activeSeq.indexOf(next) + 1) : null;
     let html = `Week ${wk} · <strong>${n}/5</strong> done`
@@ -1768,6 +1769,19 @@ function blockLabel(title) {
 function isHolidayWeek(wk) { return isReset() && wk >= 7 && wk <= 9; }
 function isRamadanHold(wk) { return isReset() && (state.ramadan || (wk >= 14 && wk <= 18)); }
 function weekTarget(wk) { return isHolidayWeek(wk) ? '1–2 (holidays: 1 = full week)' : fullWeekAt(wk) === 1 ? '1 (fresh start)' : '2 lifts (3 = bonus)'; }
+// Last 6 weeks at a glance: ✓ full week · ½ some · – none. The one rule: never miss two in a row.
+function weekStrip(wk) {
+  const marks = [];
+  for (let w = Math.max(1, wk - 6); w < wk; w++) {
+    const done = [...daysDoneInWeek(w)];
+    const n = isHolidayWeek(w) ? done.length : done.filter(id => DAY_SEQUENCE_RESET.includes(id)).length;
+    marks.push(n >= fullWeekAt(w) ? '<span class="ws-full">✓</span>' : n ? '<span class="ws-some">½</span>' : '<span class="ws-none">–</span>');
+  }
+  if (!marks.length) return '';
+  if (marks.every(m => m.includes('ws-none'))) return '<div class="week-strip"><strong>Fresh start:</strong> 1 lift this week = a full week. Book it below.</div>';
+  const missedLast = marks.at(-1).includes('ws-none');
+  return `<div class="week-strip">Last ${marks.length} wk${marks.length > 1 ? 's' : ''} ${marks.join(' ')}${missedLast ? ' · missed last week, so <strong>1 lift = full week</strong>. Never miss two in a row.' : ''}</div>`;
+}
 function fullWeekAt(wk) {
   if (isHolidayWeek(wk)) return 1;
   if (isReset() && wk > 1 && ![...daysDoneInWeek(wk - 1)].some(id => DAY_SEQUENCE_RESET.includes(id))) return 1;
@@ -1943,9 +1957,41 @@ function renderTodayNudge() {
   if (isReset() && !todayOverride() && hr >= 20 && !hasLoggedToday() && !isRamadanHold(weekNumber())) {
     msgs.push('<strong>Late finish?</strong> Do the first block only — out in 20 minutes, and it counts as a full session.');
   }
+  if (isReset() && !hasLoggedToday() && !isPaused()) {
+    const wk = weekNumber();
+    const lifts = [...daysDoneInWeek(wk)].filter(id => DAY_SEQUENCE_RESET.includes(id)).length;
+    if (lifts < fullWeekAt(wk)) {
+      const at = new Date(); at.setHours(19, 0, 0, 0);
+      if (new Date().getHours() >= 17) at.setDate(at.getDate() + 1);
+      const val = `${localIso(at)}T19:00`;
+      msgs.push(`<div class="nudge-line book-line"><strong>Book it:</strong> <input type="datetime-local" id="bookAt" value="${val}" aria-label="When"> <button type="button" class="nudge-btn" id="bookBtn">Add to calendar</button></div>`);
+    }
+  }
   el.innerHTML = msgs.join('');
   el.hidden = !msgs.length;
   document.getElementById('day0Btn')?.addEventListener('click', openDay0);
+  document.getElementById('bookBtn')?.addEventListener('click', () => {
+    const v = document.getElementById('bookAt').value;
+    if (!v) return;
+    const w = getWorkout(nextDayThisWeek() || 'reset_a');
+    downloadIcs(new Date(v), w ? `Gym · ${w.name}` : 'Gym', 45);
+  });
+}
+// Calendar file for the phone: one event + a reminder 30 min before. Floating local time, no timezone maths.
+function downloadIcs(start, title, mins) {
+  const f = d => `${localIso(d).replace(/-/g, '')}T${String(d.getHours()).padStart(2, '0')}${String(d.getMinutes()).padStart(2, '0')}00`;
+  const end = new Date(start.getTime() + mins * 60000);
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//RHN//EN', 'BEGIN:VEVENT',
+    `UID:${Date.now()}@rhn`, `DTSTAMP:${f(new Date())}`, `DTSTART:${f(start)}`, `DTEND:${f(end)}`,
+    `SUMMARY:${title}`, 'DESCRIPTION:First block alone counts as a full session.',
+    'BEGIN:VALARM', 'TRIGGER:-PT30M', 'ACTION:DISPLAY', 'DESCRIPTION:Gym in 30 min', 'END:VALARM',
+    'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+  a.download = 'gym.ics';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  showToast('Calendar file ready — tap it to add');
 }
 
 function openDay0() {
